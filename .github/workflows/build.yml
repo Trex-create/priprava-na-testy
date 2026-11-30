@@ -1,0 +1,50 @@
+# Sestaví APK i Windows balíček v cloudu (GitHub Actions). Po pushnutí tagu
+# v* (např. v1.0.0) vytvoří Release se soubory ke stažení – na tuto stránku
+# vede odkaz ze sdílení v aplikaci (kDownloadPageUrl v lib/config.dart).
+name: build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: powershell -ExecutionPolicy Bypass -File scripts/build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: dist/PripravaNaTesty-Windows.zip }
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: pwsh -File scripts/build_android.ps1
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: dist/PripravaNaTesty.apk }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/PripravaNaTesty-Windows.zip
+            dist/PripravaNaTesty.apk

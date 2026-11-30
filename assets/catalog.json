@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "updated": "2026-11-30",
+  "note": "Katalog testů. Doplňuje se nástrojem tools/crawl_catalog.py (odkazy na PDF) a tools/import_key.py (klíč -> assets/tests/<id>.json). Časy v minutách jsou základní limity bez času navíc.",
+  "defaults": {
+    "prijimacky": { "cestina": { "durationMin": 60, "maxPoints": 50 }, "matematika": { "durationMin": 70, "maxPoints": 50 } },
+    "maturita":   { "cestina": { "durationMin": 75, "maxPoints": 50 }, "matematika": { "durationMin": 135, "maxPoints": 50 } }
+  },
+  "tests": [
+    {
+      "id": "demo-prij-m",
+      "exam": "prijimacky", "subject": "matematika", "year": 0,
+      "term": "Ukázkový test (vlastní úlohy, plné automatické hodnocení)",
+      "durationMin": 15, "maxPoints": 12,
+      "tasksFile": "assets/tests/demo-prij-m.json"
+    },
+    {
+      "id": "prij-m-2024-1r", "exam": "prijimacky", "subject": "matematika", "year": 2024, "term": "1. řádný termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-zadani-2024-1-radny-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-matematika-test-klic-2024-1-radny-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-arch-2024-1-radny-termin-ctyrlete-obory.pdf",
+      "solutionPage": "https://www.statniprijimacky.cz/reseni-test-matematika-2024"
+    },
+    {
+      "id": "prij-m-2024-2r", "exam": "prijimacky", "subject": "matematika", "year": 2024, "term": "2. řádný termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-zadani-2024-2-radny-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-matematika-test-klic-2024-2-radny-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-arch-2024-2-radny-termin-ctyrlete-obory.pdf"
+    },
+    {
+      "id": "prij-m-2024-1n", "exam": "prijimacky", "subject": "matematika", "year": 2024, "term": "1. náhradní termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-zadani-2024-1-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-matematika-test-klic-2024-1-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-arch-2024-1-nahradni-termin-ctyrlete-obory.pdf"
+    },
+    {
+      "id": "prij-m-2024-2n", "exam": "prijimacky", "subject": "matematika", "year": 2024, "term": "2. náhradní termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-zadani-2024-2-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-matematika-test-klic-2024-2-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-matematika-test-arch-2024-2-nahradni-termin-ctyrlete-obory.pdf"
+    },
+    {
+      "id": "prij-c-2024-1r", "exam": "prijimacky", "subject": "cestina", "year": 2024, "term": "1. řádný termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-zadani-2024-1-radny-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-cesky-jazyk-test-klic-2024-1-radny-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-arch-2024-1-radny-termin-ctyrlete-obory.pdf",
+      "solutionPage": "https://www.statniprijimacky.cz/vysledky-test-cestina-2024"
+    },
+    {
+      "id": "prij-c-2024-2r", "exam": "prijimacky", "subject": "cestina", "year": 2024, "term": "2. řádný termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-zadani-2024-2-radny-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-cesky-jazyk-test-klic-2024-2-radny-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-arch-2024-2-radny-termin-ctyrlete-obory.pdf"
+    },
+    {
+      "id": "prij-c-2024-1n", "exam": "prijimacky", "subject": "cestina", "year": 2024, "term": "1. náhradní termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-zadani-2024-1-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-cesky-jazyk-test-klic-2024-1-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-arch-2024-1-nahradni-termin-ctyrlete-obory.pdf"
+    },
+    {
+      "id": "prij-c-2024-2n", "exam": "prijimacky", "subject": "cestina", "year": 2024, "term": "2. náhradní termín",
+      "pdfTest": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-zadani-2024-2-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfKey": "https://www.statniprijimacky.cz/wp-content/uploads/2024/08/statni-prijimacky-cesky-jazyk-test-klic-2024-2-nahradni-termin-ctyrlete-obory.pdf",
+      "pdfSheet": "https://www.statniprijimacky.cz/wp-content/uploads/2024/04/statni-prijimacky-cesky-jazyk-test-arch-2024-2-nahradni-termin-ctyrlete-obory.pdf"
+    },
+    {
+      "id": "mat-c-2026-jaro", "exam": "maturita", "subject": "cestina", "year": 2026, "term": "jarní termín",
+      "pdfTest": "https://www.statnimaturita-cestina.cz/wp-content/uploads/didakticky_test_cestina_jaro_2026_zadani.pdf",
+      "solutionPage": "https://www.statnimaturita-cestina.cz/vysledky-maturitniho-testu-z-cestiny-2026-jarni-termin"
+    },
+    {
+      "id": "mat-c-2026-podzim", "exam": "maturita", "subject": "cestina", "year": 2026, "term": "podzimní termín",
+      "pdfTest": "https://www.statnimaturita-cestina.cz/wp-content/uploads/didakticky_test_cestina_podzim_2026_zadani.pdf",
+      "solutionPage": "https://www.statnimaturita-cestina.cz/vysledky-didaktickeho-testu-z-cestiny-2026-podzimni-termin"
+    },
+    {
+      "id": "mat-m-2026-jaro", "exam": "maturita", "subject": "matematika", "year": 2026, "term": "jarní termín",
+      "pdfTest": "https://www.statnimaturita-matika.cz/wp-content/uploads/matematika_didakticky_test_jaro_2026_zadani.pdf",
+      "solutionPage": "https://www.statnimaturita-matika.cz/reseni-testu-2026-jaro"
+    },
+    {
+      "id": "mat-m-2026-podzim", "exam": "maturita", "subject": "matematika", "year": 2026, "term": "podzimní termín",
+      "pdfTest": "https://www.statnimaturita-matika.cz/wp-content/uploads/didakticky_test_matematika_podzim_2026_zadani.pdf",
+      "solutionPage": "https://www.statnimaturita-matika.cz/reseni-testu-2026-podzim"
+    },
+    {
+      "id": "mat-m-2026-jaro-roz", "exam": "maturita", "subject": "matematika", "year": 2026, "term": "jarní termín – rozšiřující",
+      "durationMin": 150,
+      "pdfTest": "https://www.statnimaturita-matika.cz/wp-content/uploads/didakticky_test_matika_rozsirujici_jaro_2026_zadani.pdf",
+      "pdfKey": "https://www.statnimaturita-matika.cz/wp-content/uploads/didakticky_test_matika_rozsirujici_jaro_2026_klic.pdf"
+    },
+    {
+      "id": "mat-m-2026-podzim-roz", "exam": "maturita", "subject": "matematika", "year": 2026, "term": "podzimní termín – rozšiřující",
+      "durationMin": 150,
+      "pdfTest": "https://www.statnimaturita-matika.cz/wp-content/uploads/didakticky_test_matematika_rozsirujici_podzim_2026_zadani.pdf",
+      "pdfKey": "https://www.statnimaturita-matika.cz/wp-content/uploads/didakticky_test_matematika_rozsirujici_podzim_2026_reseni.pdf"
+    }
+  ]
+}

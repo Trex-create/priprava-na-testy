@@ -1,0 +1,105 @@
+{
+  "testId": "prij-c-2024-1r",
+  "source": "Klíč správných řešení CZVV, JPZ 2024, Český jazyk a literatura 9 A (C9PAD24C0T01). Klíč neobsahuje všechny akceptovatelné odpovědi u otevřených úloh.",
+  "video": null,
+  "tasks": [
+    { "id": "1", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "B" },
+    { "id": "2", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "A" },
+    { "id": "3", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "A" },
+    { "id": "4", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "B" },
+    {
+      "id": "5", "type": "match", "text": "Přiřazovací úloha.",
+      "options": ["A", "B", "C", "D", "E", "F"],
+      "items": [
+        { "id": "5.1", "text": "", "answer": "D" },
+        { "id": "5.2", "text": "", "answer": "B" },
+        { "id": "5.3", "text": "", "answer": "C" }
+      ],
+      "scoring": [[3, 3], [2, 2], [1, 1]]
+    },
+    {
+      "id": "6", "type": "yesno", "text": "Rozhodni o každém tvrzení (ANO/NE).",
+      "items": [
+        { "id": "6.1", "text": "", "answer": "ANO" },
+        { "id": "6.2", "text": "", "answer": "ANO" },
+        { "id": "6.3", "text": "", "answer": "NE" },
+        { "id": "6.4", "text": "", "answer": "NE" }
+      ],
+      "scoring": [[4, 2], [3, 1]]
+    },
+    { "id": "7", "type": "words", "points": 3, "text": "Vypiš hledaná slova.", "answer": "zhruba, totiž, během", "solution": "0 chyb 3 b., 1 chyba 2 b., 2 chyby 1 b. Chyba = nenalezené slovo nebo zapsané slovo, které nevyhovuje zadání." },
+    { "id": "8", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "D" },
+    { "id": "9", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "D" },
+    { "id": "10", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "C" },
+    { "id": "11", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "B" },
+    {
+      "id": "12", "type": "yesno", "text": "Rozhodni o každém tvrzení (ANO/NE).",
+      "items": [
+        { "id": "12.1", "text": "", "answer": "ANO" },
+        { "id": "12.2", "text": "", "answer": "NE" },
+        { "id": "12.3", "text": "", "answer": "ANO" },
+        { "id": "12.4", "text": "", "answer": "NE" }
+      ],
+      "scoring": [[4, 2], [3, 1]]
+    },
+    { "id": "13", "type": "manual", "points": 2, "text": "Vypiš základní skladební dvojice.", "solution": "13.1 podmět: materiály; přísudek: budou vytvořeny (1 b.). 13.2 podmět: (nejen) bylinky, (ale i) koření; přísudek: dodávají (1 b.). ZSD musí být správně rozdělena a zapsána pravopisně správně." },
+    {
+      "id": "14", "type": "match", "text": "Seřaď části textu (14.1 = první část…). Body jen za zcela správné pořadí.",
+      "options": ["A", "B", "C", "D", "E", "F"],
+      "items": [
+        { "id": "14.1", "text": "", "answer": "D" },
+        { "id": "14.2", "text": "", "answer": "B" },
+        { "id": "14.3", "text": "", "answer": "E" },
+        { "id": "14.4", "text": "", "answer": "A" },
+        { "id": "14.5", "text": "", "answer": "C" },
+        { "id": "14.6", "text": "", "answer": "F" }
+      ],
+      "scoring": [[6, 3]]
+    },
+    { "id": "15", "type": "words", "points": 4, "text": "Vypiš hledaná slova (opravená podoba).", "answer": "průkazku, dané, Oskarovi, my", "solution": "0 chyb 4 b., 1 chyba 3 b., 2 chyby 2 b., 3 chyby 1 b." },
+    { "id": "16", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "C" },
+    { "id": "17", "type": "text", "points": 1, "text": "", "answer": "vítr" },
+    {
+      "id": "18", "type": "yesno", "text": "Rozhodni o každém tvrzení (ANO/NE).",
+      "items": [
+        { "id": "18.1", "text": "", "answer": "ANO" },
+        { "id": "18.2", "text": "", "answer": "NE" },
+        { "id": "18.3", "text": "", "answer": "NE" },
+        { "id": "18.4", "text": "", "answer": "NE" }
+      ],
+      "scoring": [[4, 2], [3, 1]]
+    },
+    { "id": "19", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "B" },
+    { "id": "20", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "A" },
+    { "id": "21", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "A" },
+    { "id": "22", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "C" },
+    { "id": "23", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "A" },
+    { "id": "24", "type": "words", "points": 3, "text": "Vypiš hledaná slova.", "answer": "závislý, důrazný, podlomený", "solution": "0 chyb 3 b., 1 chyba 2 b., 2 chyby 1 b." },
+    {
+      "id": "25", "type": "yesno", "text": "Rozhodni o každém tvrzení (ANO/NE).",
+      "items": [
+        { "id": "25.1", "text": "", "answer": "NE" },
+        { "id": "25.2", "text": "", "answer": "ANO" },
+        { "id": "25.3", "text": "", "answer": "NE" },
+        { "id": "25.4", "text": "", "answer": "NE" }
+      ],
+      "scoring": [[4, 2], [3, 1]]
+    },
+    { "id": "26", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "A" },
+    { "id": "27", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "B" },
+    { "id": "28", "type": "choice", "points": 1, "text": "", "options": ["A", "B", "C", "D"], "answer": "D" },
+    { "id": "29.1", "type": "text", "points": 1, "text": "Napiš správný tvar slova.", "answer": "vyrobenými" },
+    { "id": "29.2", "type": "text", "points": 1, "text": "Napiš správný tvar slova.", "answer": "umístěných" },
+    {
+      "id": "30", "type": "match", "text": "Přiřazovací úloha.",
+      "options": ["A", "B", "C", "D", "E", "F"],
+      "items": [
+        { "id": "30.1", "text": "", "answer": "B" },
+        { "id": "30.2", "text": "", "answer": "E" },
+        { "id": "30.3", "text": "", "answer": "C" },
+        { "id": "30.4", "text": "", "answer": "F" }
+      ],
+      "scoring": [[4, 4], [3, 3], [2, 2], [1, 1]]
+    }
+  ]
+}

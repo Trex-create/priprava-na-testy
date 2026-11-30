@@ -1,0 +1,30 @@
+{
+  "testId": "prij-m-2024-2n",
+  "source": "Klíč CZVV, JPZ 2024, Matematika 9 D (M9PDD24C0T04).",
+  "video": null,
+  "tasks": [
+    { "id": "1", "type": "number", "points": 1, "text": "", "answer": "900", "accept": [], "solution": "" },
+    { "id": "2", "type": "number", "points": 2, "text": "", "answer": "35", "accept": ["35 %"], "solution": "" },
+    { "id": "3.1", "type": "text", "points": 2, "text": "", "answer": "1/3", "accept": [], "solution": "Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně." },
+    { "id": "3.2", "type": "text", "points": 2, "text": "", "answer": "-1/30", "accept": [], "solution": "Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně." },
+    { "id": "4.1", "type": "text", "points": 1, "text": "", "answer": "a(5a-12)", "accept": ["a·(5a-12)"], "solution": "" },
+    { "id": "4.2", "type": "text", "points": 1, "text": "", "answer": "1/9-8/3b+16b^2", "accept": ["1/9-8/3b+16b²", "16b^2-8/3b+1/9", "16b²-8/3b+1/9"], "solution": "" },
+    { "id": "4.3", "type": "text", "points": 2, "text": "", "answer": "14x+5", "accept": ["5+14x"], "solution": "Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně." },
+    { "id": "5.1", "type": "number", "points": 2, "text": "", "answer": "18", "accept": [], "solution": "Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně." },
+    { "id": "5.2", "type": "number", "points": 2, "text": "", "answer": "2", "accept": [], "solution": "Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně." },
+    { "id": "6.1", "type": "number", "points": 2, "text": "", "answer": "4", "accept": [], "solution": "" },
+    { "id": "6.2", "type": "number", "points": 2, "text": "", "answer": "120", "accept": [], "solution": "" },
+    { "id": "7.1", "type": "number", "points": 2, "text": "", "answer": "280", "accept": ["280 Kč"], "solution": "" },
+    { "id": "7.2", "type": "number", "points": 2, "text": "", "answer": "300", "accept": ["300 Kč"], "solution": "" },
+    { "id": "8.1", "type": "number", "points": 2, "text": "", "answer": "6", "accept": ["6 hodin"], "solution": "" },
+    { "id": "8.2", "type": "number", "points": 2, "text": "", "answer": "58", "accept": ["58 minut"], "solution": "" },
+    { "id": "9", "type": "manual", "points": 3, "text": "", "solution": "Konstrukční úloha – hodnoť podle klíče (PDF). Polopřímka AS, bod C, Thaletova kružnice a bod D = 1 b., první řešení = 2 b., obě řešení = 3 b." },
+    { "id": "10", "type": "manual", "points": 3, "text": "", "solution": "Konstrukční úloha – hodnoť podle klíče (PDF). Polopřímka CS, bod B a rovnoběžka = 1 b., první trojúhelník = 2 b., oba = 3 b." },
+    { "id": "11", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "A" },
+    { "id": "12", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "B" },
+    { "id": "13", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "C" },
+    { "id": "14", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "C" },
+    { "id": "15", "type": "yesno", "text": "Rozhodni o každém tvrzení (ANO/NE).", "items": [{ "id": "15.1", "text": "", "answer": "ANO" }, { "id": "15.2", "text": "", "answer": "NE" }, { "id": "15.3", "text": "", "answer": "ANO" }], "scoring": [[3, 3], [2, 1]] },
+    { "id": "16", "type": "match", "text": "Přiřazovací úloha.", "options": ["A", "B", "C", "D", "E", "F"], "items": [{ "id": "16.1", "text": "", "answer": "D" }, { "id": "16.2", "text": "", "answer": "A" }, { "id": "16.3", "text": "", "answer": "E" }], "scoring": [[3, 6], [2, 4], [1, 2]] }
+  ]
+}
