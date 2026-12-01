@@ -38,7 +38,7 @@ TASK = {
     "type": "object",
     "properties": {
         "id": {"type": "string", "description": "číslo úlohy, např. '7' (u skupin bez podčísla)"},
-        "type": {"type": "string", "enum": ["number", "text", "words", "choice", "yesno", "match", "manual"]},
+        "type": {"type": "string", "enum": ["number", "text", "words", "choice", "yesno", "match", "numbers", "manual"]},
         "points": {"type": "integer", "description": "max. body za úlohu"},
         "text": {"type": "string", "description": "stručné znění úlohy (max. 1 věta), z PDF zadání pokud je k dispozici"},
         "answer": {"type": "string", "description": "správná odpověď; u choice písmeno; u yesno/match prázdné"},

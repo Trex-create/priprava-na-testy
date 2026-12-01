@@ -64,7 +64,8 @@ class TestEntry {
 }
 
 /// words = vypiš slova (bodování: max − počet chyb; chyba = chybějící nebo navíc zapsané slovo)
-enum TaskType { number, text, words, choice, yesno, match, manual }
+/// numbers = skupina číselných podúloh s dílčím bodováním podle počtu správných
+enum TaskType { number, text, words, choice, yesno, match, numbers, manual }
 
 TaskType _parseType(String? s) => switch (s) {
       'number' => TaskType.number,
@@ -73,6 +74,7 @@ TaskType _parseType(String? s) => switch (s) {
       'choice' => TaskType.choice,
       'yesno' => TaskType.yesno,
       'match' => TaskType.match,
+      'numbers' => TaskType.numbers,
       _ => TaskType.manual,
     };
 

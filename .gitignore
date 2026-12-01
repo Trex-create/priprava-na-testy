@@ -19,3 +19,6 @@ __pycache__/
 
 *.log
 .flutter-plugins-dependencies
+
+# zvuk ruchu tøídy (97 MB) – jen v release balíècích
+assets/audio/*.mp3

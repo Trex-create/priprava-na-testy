@@ -39,7 +39,7 @@ class QueueItem {
   static QueueItem fromJson(Map<String, dynamic> j) => QueueItem(j['t'] as String, withSolution: j['s'] as bool? ?? false);
 }
 
-enum MusicSource { off, youtube1, youtube2, localFile }
+enum MusicSource { classroom, off, youtube1, youtube2, localFile }
 
 class Store {
   Store._(this._p);
@@ -101,7 +101,7 @@ class Store {
       id == null ? _p.remove('defaultPrinter') : _p.setString('defaultPrinter', id);
 
   // --- hudba ---
-  MusicSource get music => MusicSource.values.firstWhere((m) => m.name == _p.getString('music'), orElse: () => MusicSource.off);
+  MusicSource get music => MusicSource.values.firstWhere((m) => m.name == _p.getString('music'), orElse: () => MusicSource.classroom);
   Future<void> setMusic(MusicSource m) => _p.setString('music', m.name);
   String? get musicFile => _p.getString('musicFile');
   Future<void> setMusicFile(String? f) => f == null ? _p.remove('musicFile') : _p.setString('musicFile', f);

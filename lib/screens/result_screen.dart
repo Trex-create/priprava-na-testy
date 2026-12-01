@@ -56,6 +56,7 @@ class _ResultScreenState extends State<ResultScreen> {
     switch (t.type) {
       case TaskType.yesno:
       case TaskType.match:
+      case TaskType.numbers:
         return t.items.map((i) => '${i.id}: ${(widget.answers[i.id] ?? '').isEmpty ? '–' : widget.answers[i.id]}').join(', ');
       case TaskType.manual:
         return 'řešeno na papír';
@@ -132,7 +133,7 @@ class _ResultScreenState extends State<ResultScreen> {
       ),
       body: ListView(padding: const EdgeInsets.all(12), children: [
         PaperSheet(
-          kind: widget.test.exam == Exam.prijimacky ? PaperKind.squared : PaperKind.lined,
+          kind: PaperKind.lined,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (widget.timeUp) const Text('Čas vypršel – test byl vyhodnocen automaticky.'),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 16, children: [

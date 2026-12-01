@@ -94,10 +94,10 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
           Text('Časový limit: ${test.durationMin} min'
               '${Store.I.extraMinutes > 0 ? ' + ${Store.I.extraMinutes} min navíc = $total min' : ''}'),
           const SizedBox(height: 6),
-          Text('Hudba: ${MusicService.label(Store.I.music)}'),
+          const Text('Se startem testu se spustí ruch třídy (ztlumíš ho ikonou reproduktoru). '
+              'Během testu se potlačí oznámení. Když aplikaci opustíš na déle než 30 s, test se pozastaví.'),
           const SizedBox(height: 6),
-          const Text('Během testu se potlačí oznámení. Když aplikaci opustíš na déle než 30 s, '
-              'test se pozastaví.'),
+          const Text('Videořešení úloh se zobrazí až po vyhodnocení.'),
           if (_content == null) ...[
             const SizedBox(height: 10),
             const Text('Klíč tohoto testu zatím není v aplikaci – po vyhodnocení si body sečteš podle oficiálního klíče.',
@@ -115,19 +115,6 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       return;
     }
     await _prepareSystem();
-    if (await MusicService.openYoutubeIfChosen() && mounted) {
-      // YouTube hraje mimo aplikaci – časomíra se spustí až po návratu.
-      await showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        builder: (c) => AlertDialog(
-          title: const Text('Hudba'),
-          content: const Text('Hudba se otevřela v YouTube. Až bude hrát, vrať se sem a spusť časomíru.\n'
-              'Na Androidu hraje YouTube na pozadí jen s Premium; jinak zvol v nastavení časomíry vlastní audio soubor.'),
-          actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Spustit časomíru'))],
-        ),
-      );
-    }
     _begin();
   }
 
@@ -334,6 +321,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
     switch (t.type) {
       case TaskType.yesno:
       case TaskType.match:
+      case TaskType.numbers:
         return t.items.every((i) => (_answers[i.id] ?? '').isNotEmpty);
       case TaskType.manual:
         return true;
@@ -435,6 +423,15 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
                   if (_paused) const Padding(padding: EdgeInsets.only(right: 4), child: Icon(Icons.pause, size: 18)),
                   BoxedDigits(_fmt(_remaining), size: 15, highlight: low),
                 ]),
+              ),
+            if (_started && !_finished)
+              IconButton(
+                tooltip: MusicService.muted ? 'Zapnout ruch třídy' : 'Ztlumit ruch třídy',
+                icon: Icon(MusicService.muted ? Icons.volume_off_outlined : Icons.volume_up_outlined),
+                onPressed: () async {
+                  await MusicService.toggleMute();
+                  if (mounted) setState(() {});
+                },
               ),
             if (_started && !_finished)
               PopupMenuButton<int>(
@@ -601,15 +598,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
             ],
             const SizedBox(height: 12),
             AnswerInput(key: ValueKey(t.id), task: t, answers: _answers, onChanged: () => setState(() {})),
-            const SizedBox(height: 8),
-            Tooltip(
-              message: 'Otevře YouTube na začátku řešení. Pozor: opuštění aplikace na déle než 30 s pozastaví test.',
-              child: TextButton.icon(
-                icon: const Icon(Icons.smart_display_outlined, color: Colors.red),
-                label: Text(t.videoT != null ? 'Videořešení úlohy (od ${_fmt(Duration(seconds: t.videoT!))})' : 'Videořešení úlohy'),
-                onPressed: () => openExternal(videoUrlFor(test, c, t)),
-              ),
-            ),
+            // videořešení se ukáže až ve vyhodnocení
           ]),
         ),
       ),

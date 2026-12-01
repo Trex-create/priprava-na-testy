@@ -1,0 +1,32 @@
+{
+  "testId": "prij-m-2020-n",
+  "source": "Klíč správných řešení CZVV (přepsáno z PDF).",
+  "video": null,
+  "tasks": [
+    {"id":"1","type":"number","points":1,"text":"Vypočtěte, o kolik se liší druhá mocnina čísla 16 a druhá odmocnina z čísla 16.","answer":"252","accept":["o 252"],"solution":""},
+    {"id":"2.1","type":"text","points":1,"text":"","answer":"1 hodina 42 minut","accept":["102 minut","102 min","1 h 42 min","102"],"solution":""},
+    {"id":"2.2","type":"number","points":1,"text":"","answer":"124.5","accept":["124,5 litru"],"solution":""},
+    {"id":"3.1","type":"text","points":2,"text":"Vypočtěte a výsledek zapište zlomkem v základním tvaru. 3.1 1 8 3 1 ൅ ‫ڄ‬൬ െ ൰ൌ 2 5 8 6","answer":"5/6","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"3.2","type":"text","points":2,"text":"Vypočtěte a výsledek zapište zlomkem v základním tvaru. 3.1 1 8 3 1 ൅ ‫ڄ‬൬ െ ൰ൌ 2 5 8 6","answer":"-7/20","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"4.1","type":"text","points":1,"text":"","answer":"(4a-9)(4a+9)","accept":["(4a+9)(4a-9)"],"solution":""},
+    {"id":"4.2","type":"text","points":1,"text":"","answer":"9y^2/4+6y+4","accept":["9/4y^2+6y+4","9y²/4+6y+4"],"solution":""},
+    {"id":"4.3","type":"text","points":2,"text":"","answer":"n(n+2)","accept":["n·(n+2)"],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"5.1","type":"number","points":2,"text":"","answer":"0.4","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"5.2","type":"number","points":2,"text":"","answer":"-2","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"6.1","type":"number","points":1,"text":"v cm rozestup mezi sousedními květinami,","answer":"30","accept":["30 cm"],"solution":""},
+    {"id":"6.2","type":"number","points":1,"text":"počet květin vysázených v jednom řádku.","answer":"12","accept":["12 květin"],"solution":""},
+    {"id":"7","type":"numbers","text":"Obě podúlohy správně 3 b., jedna 2 b.","items":[{"id":"7.1","text":"bageta,","answer":"260"},{"id":"7.2","text":"houska.","answer":"44"}],"scoring":[[2,3],[1,2]]},
+    {"id":"8.1","type":"number","points":2,"text":"v cm2 obsah lichoběžníku ABED,","answer":"72","accept":["72 cm2"],"solution":""},
+    {"id":"8.2","type":"number","points":2,"text":"v cm obvod lichoběžníku ABED. Doporučení pro úlohy 9 a 10: Rýsujte přímo do záznamového archu.","answer":"36","accept":["36 cm"],"solution":""},
+    {"id":"9","type":"manual","points":3,"text":"Bod A je vrchol čtverce ABCD. Na přímce p leží jeden ze zbývajících vrcholů B, C, D tohoto čtverce a strana AB leží na přímce a. Celý čtverec leží v jedné polorovině s hraniční přímkou p. Sestrojte vrcholy B, C, D čtverce ABCD, označte je písmeny a čtverec narýsujte. Najděte všechna 3 řešení.","solution":"Konstrukční úloha – hodnoť podle oficiálního klíče (PDF)."},
+    {"id":"10","type":"manual","points":3,"text":"Bod C je vrchol rovnoramenného pravoúhlého trojúhelníku ABC s pravým úhlem při vrcholu C. Bod T je těžiště trojúhelníku ABC. Sestrojte vrcholy A, B trojúhelníku ABC, označte je písmeny a trojúhelník narýsujte.","solution":"Konstrukční úloha – hodnoť podle oficiálního klíče (PDF)."},
+    {"id":"11","type":"yesno","text":"Rozhodněte o každém z následujících tvrzení (11.1–11.3), zda je pravdivé (A), či nikoli (N). A N","items":[{"id":"11.1","text":"Součet délek všech hran hranolu je 60 cm.","answer":"ANO"},{"id":"11.2","text":"Obsah podstavy je o polovinu větší než obsah jedné boční stěny hranolu.","answer":"ANO"},{"id":"11.3","text":"Objem hranolu je 96cm3 .","answer":"ANO"}],"scoring":[[3,4],[2,2]]},
+    {"id":"12","type":"choice","points":2,"text":"Jaká je velikost úhlu ߮? Velikosti úhlů neměřte, ale vypočtěte.","options":["A) 30ι","B) 35ι","C) 40ι","D) 45ι","E) větší než 45ι"],"answer":"A"},
+    {"id":"13","type":"choice","points":2,"text":"Jaký je obvod obdélníku ABCD?","options":["A) menší než 45 cm","B) 45 cm","C) 60 cm","D) 72 cm","E) 90 cm"],"answer":"E"},
+    {"id":"14","type":"choice","points":2,"text":"Kolik procent plochy haly uklidily stroje v neděli?","options":["A) méně než 25 %","B) 25 %","C) 30 %","D) 35 %","E) více než 35 %"],"answer":"B"},
+    {"id":"15","type":"match","text":"Přiřaďte ke každé otázce (15.1–15.3) odpovídající odpověď (A–F).","options":["A) 180","B) 200","C) 225","D) 270","E) 300","F) jiný počet"],"items":[{"id":"15.1","text":"Kolik žáků bylo přijato na školu X? _____","answer":"A"},{"id":"15.2","text":"Kolik žáků bylo přijato na školu Y? _____","answer":"D"},{"id":"15.3","text":"Kolik žáků bylo přijato na školu Z? _____","answer":"C"}],"scoring":[[3,6],[2,4],[1,2]]},
+    {"id":"16.1","type":"number","points":1,"text":"kolik žetonů bude celkem na desce bezprostředně po pátém tahu,","answer":"41","accept":[],"solution":""},
+    {"id":"16.2","type":"number","points":1,"text":"kolik žetonů se na desku položí v posledním tahu,","answer":"4","accept":[],"solution":""},
+    {"id":"16.3","type":"number","points":2,"text":"kolik neobsazených polí bude na desce bezprostředně po 12. tahu. ZKONTROLUJTE, ZDA JSTE DO ZÁZNAMOVÉHO ARCHU UVEDL/A VŠECHNY ODPOVĚDI.","answer":"24","accept":[],"solution":""}
+  ]
+}

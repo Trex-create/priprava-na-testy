@@ -1,0 +1,33 @@
+{
+  "testId": "prij-m-2022-1n",
+  "source": "Klíč správných řešení CZVV (přepsáno z PDF).",
+  "video": null,
+  "tasks": [
+    {"id":"1","type":"number","points":1,"text":"","answer":"9","accept":[],"solution":""},
+    {"id":"2.1","type":"number","points":1,"text":"","answer":"30","accept":["30 cm"],"solution":""},
+    {"id":"2.2","type":"number","points":1,"text":"","answer":"66","accept":["66 min"],"solution":""},
+    {"id":"3.1","type":"text","points":2,"text":"","answer":"1/25","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"3.2","type":"text","points":2,"text":"","answer":"-15/8","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"4.1","type":"text","points":1,"text":"","answer":"x(4+3x)","accept":["x·(4+3x)"],"solution":""},
+    {"id":"4.2","type":"text","points":1,"text":"","answer":"-8y^2","accept":["-8y²"],"solution":""},
+    {"id":"4.3","type":"text","points":2,"text":"","answer":"17n^2+10n+2","accept":["17n²+10n+2"],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"5.1","type":"number","points":2,"text":"","answer":"0","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"5.2","type":"number","points":2,"text":"","answer":"-2","accept":[],"solution":"Za výsledek s jedním drobným nedostatkem v postupu dává klíč 1 bod – přičti si ho ručně."},
+    {"id":"6.1","type":"text","points":1,"text":"","answer":"4/3x","accept":["4x/3"],"solution":""},
+    {"id":"6.2","type":"text","points":1,"text":"","answer":"x+12","accept":[],"solution":""},
+    {"id":"6.3","type":"number","points":1,"text":"","answer":"18","accept":["18 hrušek"],"solution":""},
+    {"id":"7","type":"numbers","text":"Obě podúlohy správně 3 b., jedna 2 b.","items":[{"id":"7.1","text":"","answer":"6"},{"id":"7.2","text":"","answer":"27"}],"scoring":[[2,3],[1,2]]},
+    {"id":"8.1","type":"number","points":1,"text":"","answer":"78","accept":["78 cm"],"solution":""},
+    {"id":"8.2","type":"number","points":2,"text":"","answer":"54","accept":["54 cm2"],"solution":""},
+    {"id":"9","type":"manual","points":3,"text":"","solution":"Konstrukční úloha – hodnoť podle oficiálního klíče (PDF)."},
+    {"id":"10","type":"manual","points":3,"text":"","solution":"Konstrukční úloha – hodnoť podle oficiálního klíče (PDF)."},
+    {"id":"11","type":"yesno","text":"Rozhodni o každém tvrzení (ANO/NE).","items":[{"id":"11.1","text":"","answer":"ANO"},{"id":"11.2","text":"","answer":"ANO"},{"id":"11.3","text":"","answer":"ANO"}],"scoring":[[3,4],[2,2]]},
+    {"id":"12","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"A"},
+    {"id":"13","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"B"},
+    {"id":"14","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"C"},
+    {"id":"15","type":"match","text":"Přiřazovací úloha.","options":["A","B","C","D","E","F"],"items":[{"id":"15.1","text":"","answer":"B"},{"id":"15.2","text":"","answer":"E"},{"id":"15.3","text":"","answer":"C"}],"scoring":[[3,6],[2,4],[1,2]]},
+    {"id":"16.1","type":"number","points":1,"text":"","answer":"11","accept":[],"solution":""},
+    {"id":"16.2","type":"number","points":1,"text":"","answer":"48","accept":[],"solution":""},
+    {"id":"16.3","type":"number","points":2,"text":"","answer":"1089","accept":[],"solution":""}
+  ]
+}

@@ -118,6 +118,25 @@ class _AnswerInputState extends State<AnswerInput> {
               ]),
             ),
         ]);
+      case TaskType.numbers:
+        return Column(children: [
+          for (final it in t.items)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: TextFormField(
+                key: ValueKey('num-${it.id}'),
+                initialValue: widget.answers[it.id] ?? '',
+                decoration: InputDecoration(
+                  labelText: it.text.isEmpty ? 'Úloha ${it.id}' : '${it.id} ${it.text}',
+                  border: const OutlineInputBorder(),
+                ),
+                onChanged: (v) {
+                  widget.answers[it.id] = v;
+                  widget.onChanged();
+                },
+              ),
+            ),
+        ]);
       case TaskType.manual:
         return const ListTile(
           leading: Icon(Icons.draw_outlined),

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../config.dart';
 import '../models.dart';
 import '../services/links.dart';
+import '../services/storage.dart';
+import '../theme.dart';
 import '../widgets/paper.dart';
 import 'camera_screen.dart';
 import 'print_dialog.dart';
@@ -23,7 +25,7 @@ class HomeScreen extends StatelessWidget {
         title: const Text(kAppName),
         actions: [
           IconButton(
-            tooltip: 'Časomíra – čas navíc a hudba',
+            tooltip: 'Čas navíc',
             icon: const Icon(Icons.timer_outlined),
             onPressed: () => showDialog(context: context, builder: (_) => const TimeSettingsDialog()),
           ),
@@ -84,33 +86,81 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _ExamBlock extends StatelessWidget {
+class _ExamBlock extends StatefulWidget {
   const _ExamBlock({required this.exam, required this.icon});
   final Exam exam;
   final IconData icon;
 
   @override
+  State<_ExamBlock> createState() => _ExamBlockState();
+}
+
+class _ExamBlockState extends State<_ExamBlock> {
+  Catalog? _catalog;
+
+  @override
+  void initState() {
+    super.initState();
+    Catalog.load().then((c) {
+      if (mounted) setState(() => _catalog = c);
+    });
+  }
+
+  /// Průměr nejlepších výsledků vypracovaných testů daného předmětu (ukázkový test se nepočítá).
+  ({double percent, int count})? _average(Subject s) {
+    final c = _catalog;
+    if (c == null) return null;
+    final bests = c
+        .forSubject(widget.exam, s)
+        .where((t) => t.year != 0)
+        .map((t) => Store.I.best(t.id))
+        .whereType<BestScore>()
+        .toList();
+    if (bests.isEmpty) return null;
+    final avg = bests.map((b) => b.percent).reduce((a, b) => a + b) / bests.length;
+    return (percent: avg, count: bests.length);
+  }
+
+  String _tests(int n) => n == 1 ? '1 test' : (n < 5 ? '$n testy' : '$n testů');
+
+  @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
+    final exam = widget.exam;
     return PaperSheet(
-      kind: exam == Exam.prijimacky ? PaperKind.squared : PaperKind.lined,
+      kind: PaperKind.lined, // přijímačky i maturita: linkovaný sešit
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(examLabel(exam), style: tt.displaySmall?.copyWith(color: cs.primary, height: 1.1)),
           const SizedBox(height: 4),
           Text(exam == Exam.prijimacky ? 'Jednotná přijímací zkouška na střední školy' : 'Didaktické testy společné části maturity',
               style: tt.bodyMedium),
           const SizedBox(height: 18),
-          Row(children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             for (final s in Subject.values) ...[
               Expanded(
-                child: SubjectButton(
-                  subject: s,
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => SubjectScreen(exam: exam, subject: s)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  SubjectButton(
+                    subject: s,
+                    onPressed: () async {
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => SubjectScreen(exam: exam, subject: s)),
+                      );
+                      if (mounted) setState(() {}); // obnoví průměr po návratu
+                    },
                   ),
-                ),
+                  const SizedBox(height: 10),
+                  Builder(builder: (context) {
+                    final a = _average(s);
+                    if (a == null) return Text('Průměr: zatím žádný test', style: tt.bodySmall);
+                    return Row(children: [
+                      Text('Průměr ', style: tt.bodySmall),
+                      Text('${a.percent.round()} %', style: handwritten(size: 24, color: gradeRed(context))),
+                      Text('  · ${_tests(a.count)}', style: tt.bodySmall),
+                    ]);
+                  }),
+                ]),
               ),
               if (s == Subject.cestina) const SizedBox(width: 14),
             ],

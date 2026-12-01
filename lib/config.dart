@@ -32,7 +32,7 @@ const int kFinalCountdownSec = 15;
 /// Praktické informace k testům zobrazené na hlavní stránce.
 const List<String> kExamTips = [
   'Přijímačky (JPZ): čeština 60 min, matematika 70 min, max. 50 bodů za každý test.',
-  'Maturita – didaktický test: čeština 75 min, matematika 135 min (rozšiřující 150 min).',
+  'Maturita – didaktický test: čeština 85 min, matematika 135 min (rozšiřující 150 min).',
   'Uchazeči s PUP mají navýšený čas podle doporučení poradny – nastav si ho ikonou hodin, volba se uloží.',
   'Do záznamového archu se píše propiskou; u uzavřených úloh se zakřížkuje jedna možnost, oprava = zabarvit a zakřížkovat novou.',
   'Na matematice: rýsovací potřeby, u maturity i tabulky a kalkulačka bez grafického režimu. Na přijímačkách kalkulačka není povolená.',

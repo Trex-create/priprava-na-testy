@@ -1,47 +1,30 @@
 {
   "testId": "prij-m-2024-1r",
   "source": "Klíč správných řešení CZVV, JPZ 2024, Matematika 9 A (M9PAD24C0T01). U úloh s postupem dává klíč 1 bod za výsledek s jedním drobným nedostatkem – v aplikaci se automaticky hodnotí jen správný výsledek, dílčí bod si případně přičti sám.",
-  "video": null,
+  "video": {"url":"https://www.youtube.com/watch?v=att-SONy1os","channel":"Anja Studentus"},
   "tasks": [
-    { "id": "1", "type": "number", "points": 1, "text": "", "answer": "45", "accept": ["45 hodin", "45 h"] },
-    { "id": "2", "type": "number", "points": 2, "text": "Výsledek zaokrouhli na desítky.", "answer": "3140", "accept": ["3 140 cm3"], "solution": "3 140 cm³. 1 b.: jeden nedostatek (nezaokrouhleno, π = 22/7, zbytečná chybná úprava)." },
-    { "id": "3.1", "type": "text", "points": 2, "text": "Výsledek zapiš zlomkem v základním tvaru.", "answer": "13/3", "solution": "13/3. 1 b.: jeden drobný nedostatek (nezkráceno, jedna numerická chyba…)." },
-    { "id": "3.2", "type": "text", "points": 2, "text": "Výsledek zapiš zlomkem v základním tvaru.", "answer": "-1/3", "solution": "−1/3. 1 b.: jeden drobný nedostatek (nezkráceno, ztráta znaménka…)." },
-    { "id": "4.1", "type": "text", "points": 1, "text": "", "answer": "9/16a^2", "accept": ["9/16 a²", "9a²/16", "9a^2/16", "(9/16)a^2", "(9/16)a²", "9/16a²"] },
-    { "id": "4.2", "type": "text", "points": 1, "text": "Rozlož na součin.", "answer": "(3a-4)(3a+4)", "accept": ["(3a+4)(3a-4)", "(3a-4)·(3a+4)", "(3a+4)·(3a-4)"] },
-    { "id": "4.3", "type": "text", "points": 2, "text": "Výsledek vytkni.", "answer": "10(c-1)", "accept": ["10·(c-1)"], "solution": "10(c − 1). 1 b.: jedna numerická chyba / správně, ale nevytknuto." },
-    { "id": "5.1", "type": "number", "points": 2, "text": "Řeš rovnici.", "answer": "-1.1", "solution": "x = −1,1. 1 b.: jeden nedostatek v postupu." },
-    { "id": "5.2", "type": "text", "points": 2, "text": "Řeš rovnici.", "answer": "3/2", "accept": ["1.5", "y=3/2", "y=1.5"], "solution": "y = 3/2. 1 b.: jeden nedostatek v postupu." },
-    { "id": "6.1", "type": "number", "points": 2, "text": "", "answer": "306", "accept": ["306 cm2"], "solution": "306 cm². 1 b.: správně vypočtená výška BC." },
-    { "id": "6.2", "type": "number", "points": 2, "text": "", "answer": "15", "accept": ["15 cm"], "solution": "15 cm. 1 b.: správný výpočet výšky." },
-    { "id": "7.1", "type": "number", "points": 2, "text": "", "answer": "8", "accept": ["8 dívek"] },
-    { "id": "7.2", "type": "number", "points": 2, "text": "", "answer": "26", "accept": ["26 žáků"] },
-    { "id": "8.1", "type": "number", "points": 2, "text": "", "answer": "43", "accept": ["43 cm2"] },
-    { "id": "8.2", "type": "number", "points": 2, "text": "", "answer": "51", "accept": ["51 cm"], "solution": "51 cm. 1 b.: výsledek není zaokrouhlen." },
-    { "id": "9", "type": "manual", "points": 3, "text": "Konstrukční úloha – rýsuj na papír.", "solution": "Kolmice AB k úsečce CS procházející bodem S (tolerance 1 mm, 3°) = 1 b.; navíc jeden vrchol A nebo B v toleranci = 2 b.; oba vrcholy v toleranci = 3 b." },
-    { "id": "10", "type": "manual", "points": 3, "text": "Konstrukční úloha – rýsuj na papír.", "solution": "Sestrojení bodu C = 1 b., bodu B nebo D = 1 b., obdélníku ABCD = 1 b." },
-    { "id": "11", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "B" },
-    { "id": "12", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "C" },
-    { "id": "13", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "A" },
-    { "id": "14", "type": "choice", "points": 2, "text": "", "options": ["A", "B", "C", "D", "E"], "answer": "D" },
-    {
-      "id": "15", "type": "yesno", "text": "Rozhodni o každém tvrzení (ANO/NE).",
-      "items": [
-        { "id": "15.1", "text": "", "answer": "NE" },
-        { "id": "15.2", "text": "", "answer": "ANO" },
-        { "id": "15.3", "text": "", "answer": "NE" }
-      ],
-      "scoring": [[3, 3], [2, 1]]
-    },
-    {
-      "id": "16", "type": "match", "text": "Přiřaď ke každé úloze správný výsledek.",
-      "options": ["A", "B", "C", "D", "E", "F"],
-      "items": [
-        { "id": "16.1", "text": "", "answer": "A" },
-        { "id": "16.2", "text": "", "answer": "C" },
-        { "id": "16.3", "text": "", "answer": "E" }
-      ],
-      "scoring": [[3, 6], [2, 4], [1, 2]]
-    }
+    {"id":"1","type":"number","points":1,"text":"","answer":"45","accept":["45 hodin","45 h"],"videoT":54},
+    {"id":"2","type":"number","points":2,"text":"Výsledek zaokrouhli na desítky.","answer":"3140","accept":["3 140 cm3"],"solution":"3 140 cm³. 1 b.: jeden nedostatek (nezaokrouhleno, π = 22/7, zbytečná chybná úprava).","videoT":155},
+    {"id":"3.1","type":"text","points":2,"text":"Výsledek zapiš zlomkem v základním tvaru.","answer":"13/3","solution":"13/3. 1 b.: jeden drobný nedostatek (nezkráceno, jedna numerická chyba…).","videoT":311},
+    {"id":"3.2","type":"text","points":2,"text":"Výsledek zapiš zlomkem v základním tvaru.","answer":"-1/3","solution":"−1/3. 1 b.: jeden drobný nedostatek (nezkráceno, ztráta znaménka…).","videoT":386},
+    {"id":"4.1","type":"text","points":1,"text":"","answer":"9/16a^2","accept":["9/16 a²","9a²/16","9a^2/16","(9/16)a^2","(9/16)a²","9/16a²"],"videoT":452},
+    {"id":"4.2","type":"text","points":1,"text":"Rozlož na součin.","answer":"(3a-4)(3a+4)","accept":["(3a+4)(3a-4)","(3a-4)·(3a+4)","(3a+4)·(3a-4)"],"videoT":491},
+    {"id":"4.3","type":"text","points":2,"text":"Výsledek vytkni.","answer":"10(c-1)","accept":["10·(c-1)"],"solution":"10(c − 1). 1 b.: jedna numerická chyba / správně, ale nevytknuto.","videoT":600},
+    {"id":"5.1","type":"number","points":2,"text":"Řeš rovnici.","answer":"-1.1","solution":"x = −1,1. 1 b.: jeden nedostatek v postupu.","videoT":664},
+    {"id":"5.2","type":"text","points":2,"text":"Řeš rovnici.","answer":"3/2","accept":["1.5","y=3/2","y=1.5"],"solution":"y = 3/2. 1 b.: jeden nedostatek v postupu.","videoT":784},
+    {"id":"6.1","type":"number","points":2,"text":"","answer":"306","accept":["306 cm2"],"solution":"306 cm². 1 b.: správně vypočtená výška BC.","videoT":844},
+    {"id":"6.2","type":"number","points":2,"text":"","answer":"15","accept":["15 cm"],"solution":"15 cm. 1 b.: správný výpočet výšky.","videoT":947},
+    {"id":"7.1","type":"number","points":2,"text":"","answer":"8","accept":["8 dívek"],"videoT":1009},
+    {"id":"7.2","type":"number","points":2,"text":"","answer":"26","accept":["26 žáků"],"videoT":1070},
+    {"id":"8.1","type":"number","points":2,"text":"","answer":"43","accept":["43 cm2"],"videoT":1127},
+    {"id":"8.2","type":"number","points":2,"text":"","answer":"51","accept":["51 cm"],"solution":"51 cm. 1 b.: výsledek není zaokrouhlen.","videoT":1233},
+    {"id":"9","type":"manual","points":3,"text":"Konstrukční úloha – rýsuj na papír.","solution":"Kolmice AB k úsečce CS procházející bodem S (tolerance 1 mm, 3°) = 1 b.; navíc jeden vrchol A nebo B v toleranci = 2 b.; oba vrcholy v toleranci = 3 b.","videoT":1323},
+    {"id":"10","type":"manual","points":3,"text":"Konstrukční úloha – rýsuj na papír.","solution":"Sestrojení bodu C = 1 b., bodu B nebo D = 1 b., obdélníku ABCD = 1 b.","videoT":1412},
+    {"id":"11","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"B","videoT":1515},
+    {"id":"12","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"C","videoT":1643},
+    {"id":"13","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"A","videoT":1707},
+    {"id":"14","type":"choice","points":2,"text":"","options":["A","B","C","D","E"],"answer":"D","videoT":1802},
+    {"id":"15","type":"yesno","text":"Rozhodni o každém tvrzení (ANO/NE).","items":[{"id":"15.1","text":"","answer":"NE"},{"id":"15.2","text":"","answer":"ANO"},{"id":"15.3","text":"","answer":"NE"}],"scoring":[[3,3],[2,1]],"videoT":1836},
+    {"id":"16","type":"match","text":"Přiřaď ke každé úloze správný výsledek.","options":["A","B","C","D","E","F"],"items":[{"id":"16.1","text":"","answer":"A"},{"id":"16.2","text":"","answer":"C"},{"id":"16.3","text":"","answer":"E"}],"scoring":[[3,6],[2,4],[1,2]],"videoT":2025}
   ]
 }

@@ -70,6 +70,11 @@ class OcrService {
             final l = v == null ? null : letter(v, t.optionLetters);
             if (l != null) out[it.id] = l;
           }
+        case TaskType.numbers:
+          for (final it in t.items) {
+            final v = raw[it.id];
+            if (v != null) out[it.id] = v;
+          }
         case TaskType.manual:
           break;
       }

@@ -53,11 +53,13 @@ double? numericValue(String s) {
   return double.tryParse(m.group(1)!);
 }
 
+/// Slova odpovědi: oddělená čárkou/mezerou, bez závorek; zvratné „se/si“ se nepočítá.
 List<String> _words(String s) => s
     .toLowerCase()
+    .replaceAll(RegExp(r'[()]'), ' ')
     .split(RegExp(r'[,;\s]+'))
     .map((w) => w.trim())
-    .where((w) => w.isNotEmpty)
+    .where((w) => w.isNotEmpty && w != 'se' && w != 'si')
     .toList();
 
 /// Počet chyb u úlohy „vypiš slova“: nenalezená + navíc zapsaná slova.
@@ -95,6 +97,14 @@ TaskResult gradeTask(TaskDef t, Map<String, String> answers, Map<String, int> ma
       }
       final c = itemOk.values.where((v) => v).length;
       return TaskResult(t, _groupPoints(t, c), itemOk: itemOk);
+    case TaskType.numbers:
+      final itemOk = <String, bool>{};
+      for (final it in t.items) {
+        final probe = TaskDef(id: it.id, type: TaskType.number, text: '', points: 1, answer: it.answer);
+        itemOk[it.id] = answerMatches(answers[it.id] ?? '', probe);
+      }
+      final c = itemOk.values.where((v) => v).length;
+      return TaskResult(t, _groupPoints(t, c), itemOk: itemOk);
     case TaskType.manual:
       return TaskResult(t, (manual[t.id] ?? 0).clamp(0, t.points), needsManual: true);
   }
@@ -108,6 +118,7 @@ String correctAnswerText(TaskDef t) {
   switch (t.type) {
     case TaskType.yesno:
     case TaskType.match:
+    case TaskType.numbers:
       return t.items.map((i) => '${i.id}: ${i.answer}').join(', ');
     case TaskType.manual:
       return t.solution.isEmpty ? 'hodnotí se podle klíče' : t.solution;
