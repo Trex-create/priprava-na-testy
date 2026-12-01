@@ -32,6 +32,9 @@ bool answerMatches(String user, TaskDef t) {
   if (u.isEmpty) return false;
   final candidates = <String>{if (t.answer != null) t.answer!, ...t.accept}.map(normalizeAnswer);
   if (candidates.contains(u)) return true;
+  // shoda bez ohledu na mezery (některé klíče v PDF mezery ztrácí)
+  final us = u.replaceAll(' ', '');
+  if (candidates.any((c) => c.replaceAll(' ', '') == us)) return true;
   // číselné porovnání (36 = 36.0 = „36 cm“ = „x=36“ = „3 140“)
   final un = numericValue(u);
   if (un != null) {
