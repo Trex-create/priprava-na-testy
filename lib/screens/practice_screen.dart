@@ -15,6 +15,7 @@ import '../services/system.dart';
 import '../theme.dart';
 import '../widgets/answer_input.dart';
 import '../widgets/cheat_quiz_dialog.dart';
+import '../widgets/paper.dart';
 import 'result_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
@@ -394,13 +395,27 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
                 SizedBox(width: 460, child: panel),
               ]);
             }
-            return DefaultTabController(
-              length: 2,
-              child: Column(children: [
-                const TabBar(tabs: [Tab(text: 'Zadání'), Tab(text: 'Odpovědi')]),
-                Expanded(child: TabBarView(children: [_pdfView(), panel])),
-              ]),
-            );
+            // telefon: zadání přes celou obrazovku, odpovědi ve vysouvacím „archu“
+            return Stack(children: [
+              Positioned.fill(child: Padding(padding: const EdgeInsets.only(bottom: 90), child: _pdfView())),
+              DraggableScrollableSheet(
+                initialChildSize: 0.42,
+                minChildSize: 0.14,
+                maxChildSize: 0.92,
+                snap: true,
+                snapSizes: const [0.14, 0.42, 0.92],
+                builder: (context, sc) => Material(
+                  elevation: 10,
+                  color: Theme.of(context).bottomSheetTheme.backgroundColor,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                    side: BorderSide(color: isDark(context) ? Pen.chalk.withValues(alpha: 0.3) : const Color(0xFF2457A6), width: 2),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: _answerPanel(controller: sc, sheet: true),
+                ),
+              ),
+            ]);
           });
 
     return PopScope(
@@ -415,13 +430,11 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
             if (_started)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                child: Chip(
-                  backgroundColor: low ? Pen.marker : null, // zvýrazňovač, když dochází čas
-                  avatar: Icon(_paused ? Icons.pause : Icons.timer, size: 18, color: low ? cs.error : null),
-                  label: Text(_fmt(_remaining),
-                      style: TextStyle(fontFeatures: const [FontFeature.tabularFigures()], color: low ? cs.error : null,
-                          fontWeight: FontWeight.bold)),
-                ),
+                // časomíra v políčkách archu; když dochází čas, podbarví ji zvýrazňovač
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (_paused) const Padding(padding: EdgeInsets.only(right: 4), child: Icon(Icons.pause, size: 18)),
+                  BoxedDigits(_fmt(_remaining), size: 15, highlight: low),
+                ]),
               ),
             if (_started && !_finished)
               PopupMenuButton<int>(
@@ -509,10 +522,43 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
     );
   }
 
-  Widget _answerPanel() {
+  /// Mřížka úloh ve stylu záznamového archu: vyplněné šedě, aktuální zvýrazňovačem.
+  Widget _archGrid(TestContent c) {
+    final dark = isDark(context);
+    final ink = dark ? Pen.chalk : const Color(0xFF2457A6);
+    return Wrap(spacing: 4, runSpacing: 4, children: [
+      for (var i = 0; i < c.tasks.length; i++)
+        Semantics(
+          button: true,
+          selected: i == _current,
+          label: 'Úloha ${c.tasks[i].id}',
+          child: InkWell(
+            onTap: () => setState(() => _current = i),
+            child: Container(
+              width: 44,
+              height: 30,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: i == _current
+                    ? (dark ? Pen.chalkYellow : Pen.marker)
+                    : (_isAnswered(c.tasks[i]) && c.tasks[i].type != TaskType.manual
+                        ? ink.withValues(alpha: 0.14)
+                        : Colors.transparent),
+                border: Border.all(color: ink, width: 1.2),
+              ),
+              child: Text(c.tasks[i].id,
+                  style: archDigits(size: 13, color: i == _current && dark ? Pen.board : (i == _current ? Pen.graphite : ink))),
+            ),
+          ),
+        ),
+    ]);
+  }
+
+  Widget _answerPanel({ScrollController? controller, bool sheet = false}) {
     final c = _content;
     if (c == null) {
-      return ListView(padding: const EdgeInsets.all(16), children: [
+      return ListView(controller: controller, padding: const EdgeInsets.all(16), children: [
+        if (sheet) const _Grab(),
         const Card(
           child: ListTile(
             leading: Icon(Icons.info_outline),
@@ -531,17 +577,14 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       ]);
     }
     final t = c.tasks[_current];
-    return ListView(padding: const EdgeInsets.all(12), children: [
-      Wrap(spacing: 6, runSpacing: 6, children: [
-        for (var i = 0; i < c.tasks.length; i++)
-          ChoiceChip(
-            label: Text(c.tasks[i].id),
-            selected: i == _current,
-            showCheckmark: false,
-            avatar: _isAnswered(c.tasks[i]) && c.tasks[i].type != TaskType.manual ? const Icon(Icons.check, size: 16) : null,
-            onSelected: (_) => setState(() => _current = i),
-          ),
-      ]),
+    return ListView(controller: controller, padding: const EdgeInsets.all(12), children: [
+      if (sheet) const _Grab(),
+      if (sheet)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text('Záznamový arch · úloha ${t.id} · max. ${t.points} b.', style: Theme.of(context).textTheme.labelLarge),
+        ),
+      _archGrid(c),
       const SizedBox(height: 12),
       Card(
         child: Padding(
@@ -586,4 +629,19 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       ]),
     ]);
   }
+}
+
+/// Úchyt vysouvacího panelu.
+class _Grab extends StatelessWidget {
+  const _Grab();
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Container(
+          width: 40,
+          height: 4,
+          margin: const EdgeInsets.only(bottom: 10),
+          decoration: BoxDecoration(color: Theme.of(context).dividerColor, borderRadius: BorderRadius.circular(2)),
+        ),
+      );
 }

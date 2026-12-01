@@ -1,0 +1,418 @@
+<title>Koncepty vzhledu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Barlow:wght@400;600&family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Nunito:wght@400;700&family=Patrick+Hand&family=Unbounded:wght@500;800&display=swap">
+<style>
+/* Layout: stránka s pěti koncepty pod sebou, u každého tři náhledy telefonu vedle sebe. */
+:root {
+  --bg: #F3F4F7; --fg: #1F2330; --muted: #5D6375; --line: #D9DCE5; --card: #FFFFFF; --accent: #2A4BA8;
+  --f-ui: "Archivo", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14161C; --fg: #E6E8EE; --muted: #9AA0B2; --line: #2B2F3A; --card: #1C1F27; --accent: #9DB2F2; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #14161C; --fg: #E6E8EE; --muted: #9AA0B2; --line: #2B2F3A; --card: #1C1F27; --accent: #9DB2F2; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 6px; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 62ch; margin: 0 0 28px; line-height: 1.5; }
+.concept { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-bottom: 26px; display: grid; gap: 16px; }
+.c-head { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
+.c-head h2 { margin: 0; font-size: 1.4rem; }
+.c-num { font-weight: 800; color: var(--accent); }
+.c-desc { margin: 0; color: var(--muted); max-width: 70ch; line-height: 1.5; }
+.specs { display: flex; flex-wrap: wrap; gap: 8px; }
+.spec { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+.phones { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 6px; }
+.ph-col { display: grid; gap: 6px; justify-items: center; flex: 0 0 auto; }
+.ph-label { font-size: .8rem; color: var(--muted); }
+.phone { width: 250px; height: 520px; border-radius: 30px; border: 8px solid #2A2D35; overflow: hidden; position: relative; display: flex; flex-direction: column; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.pick { justify-self: start; font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.pick[aria-pressed="true"] { background: var(--accent); color: var(--card); }
+.pick:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#choice { font-weight: 600; }
+
+/* ---- společná kostra náhledu ---- */
+.bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; }
+.bar .t { flex: 1; font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ic { width: 18px; height: 18px; display: inline-grid; place-items: center; font-size: 12px; }
+.body { flex: 1; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.blk { padding: 12px; }
+.blk h3 { margin: 0 0 2px; }
+.btns { display: flex; gap: 8px; margin-top: 10px; }
+.btn { flex: 1; text-align: center; padding: 9px 4px; font-weight: 700; }
+.row { display: flex; align-items: center; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { min-width: 26px; text-align: center; padding: 4px 6px; }
+.opt { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+.box { width: 14px; height: 14px; display: inline-grid; place-items: center; flex: 0 0 auto; }
+.res { display: flex; align-items: center; gap: 8px; padding: 7px 0; }
+.small { font-size: 11px; opacity: .8; }
+
+/* ---- 1 Sešit ---- */
+.c1 { background: #FAFBFD; color: #262A33; font-family: "Atkinson Hyperlegible", sans-serif; }
+.c1 .bar { border-bottom: 1px solid #D6E0F0; }
+.c1 .bar .t, .c1 h3 { font-family: "Bricolage Grotesque", sans-serif; }
+.c1 .blk { background: #fff linear-gradient(#D6E0F0 1px, transparent 1px) 0 0/14px 14px, linear-gradient(90deg, #D6E0F0 1px, transparent 1px) 0 0/14px 14px; box-shadow: 2px 4px 10px rgba(29,51,120,.08); border-radius: 3px; }
+.c1 .blk.lined { background: #fff linear-gradient(#D6E0F0 1px, transparent 1px) 0 0/100% 14px; border-left: 0; padding-left: 26px; position: relative; }
+.c1 .blk.lined::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 1.5px; background: #E8A3A0; }
+.c1 h3 { color: #1D3378; font-size: 22px; }
+.c1 .btn { border: 1.5px solid #1D3378; color: #1D3378; background: #fff; border-radius: 6px; }
+.c1 .chip { border: 1px solid #D6E0F0; border-radius: 4px; background: #fff; }
+.c1 .chip.on { background: #FFE45E; border-color: #E0C440; }
+.c1 .timer { background: #FFE45E; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+.c1 .eval { background: #1D3378; color: #fff; padding: 4px 8px; border-radius: 6px; font-weight: 700; }
+.c1 .box { border: 1.5px solid #1D3378; border-radius: 50%; }
+.c1 .box.x { background: #1D3378; box-shadow: inset 0 0 0 2px #fff; }
+.c1 .score { font-family: "Caveat", cursive; color: #C8302B; font-size: 46px; border: 3px solid #C8302B; border-radius: 50%; padding: 6px 18px; align-self: flex-start; transform: rotate(-4deg); }
+.c1 .mk { font-family: "Caveat", cursive; font-size: 20px; width: 18px; }
+.c1 .ok { color: #2E7D4F; } .c1 .bad { color: #C8302B; }
+.c1 .pts { font-family: "Caveat", cursive; font-size: 18px; color: #C8302B; margin-left: auto; }
+
+/* ---- 2 Tabule ---- */
+.c2 { background: radial-gradient(circle at 30% 20%, #33553F, #26402F 70%); color: #F1F1E6; font-family: "Nunito", sans-serif; border-top: 10px solid #8A5A33; }
+.c2 .bar .t, .c2 h3, .c2 .score { font-family: "Patrick Hand", cursive; }
+.c2 .bar .t { font-size: 18px; font-weight: 400; }
+.c2 .blk { border: 2px dashed rgba(241,241,230,.45); border-radius: 12px; }
+.c2 h3 { font-size: 26px; font-weight: 400; color: #F5D76E; }
+.c2 .blk.m h3 { color: #F2A2B5; }
+.c2 .btn { background: rgba(241,241,230,.12); border-radius: 10px; font-family: "Patrick Hand", cursive; font-size: 16px; font-weight: 400; }
+.c2 .chip { border: 1.5px solid rgba(241,241,230,.5); border-radius: 50%; font-family: "Patrick Hand", cursive; }
+.c2 .chip.on { background: #F5D76E; color: #26402F; border-color: #F5D76E; }
+.c2 .timer { font-family: "Patrick Hand", cursive; font-size: 18px; color: #F5D76E; }
+.c2 .eval { border: 1.5px solid #F2A2B5; color: #F2A2B5; border-radius: 10px; padding: 3px 8px; font-family: "Patrick Hand", cursive; font-size: 14px; }
+.c2 .box { border: 1.5px solid #F1F1E6; border-radius: 3px; }
+.c2 .box.x::after { content: "✓"; color: #F5D76E; font-size: 14px; }
+.c2 .score { font-size: 54px; color: #F5D76E; line-height: 1; }
+.c2 .grade { font-family: "Patrick Hand", cursive; font-size: 40px; color: #26402F; background: #F2A2B5; border-radius: 50%; width: 56px; height: 56px; display: grid; place-items: center; }
+.c2 .mk { font-family: "Patrick Hand", cursive; font-size: 18px; width: 16px; }
+.c2 .ok { color: #F5D76E; } .c2 .bad { color: #F2A2B5; }
+.c2 .pts { margin-left: auto; font-family: "Patrick Hand", cursive; font-size: 16px; }
+
+/* ---- 3 Záznamový arch ---- */
+.c3 { background: #fff; color: #111; font-family: "Archivo", sans-serif; }
+.c3 .bar { background: #2457A6; color: #fff; }
+.c3 .bar .t { font-family: "Archivo Narrow", sans-serif; font-size: 14px; }
+.c3 .blk { border: 1.5px solid #2457A6; position: relative; padding-top: 22px; }
+.c3 .blk .tag { position: absolute; top: 0; left: 0; background: #2457A6; color: #fff; font-family: "Archivo Narrow", sans-serif; font-weight: 700; padding: 2px 8px; font-size: 11px; }
+.c3 .blk::after { content: ""; position: absolute; right: 6px; top: 6px; width: 8px; height: 8px; background: #111; }
+.c3 h3 { font-size: 20px; font-weight: 800; }
+.c3 .btn { border: 1.5px solid #111; border-radius: 0; font-family: "Archivo Narrow", sans-serif; }
+.c3 .chip { border: 1px solid #2457A6; font-family: "Archivo Narrow", sans-serif; font-weight: 700; color: #2457A6; }
+.c3 .chip.on { background: #2457A6; color: #fff; }
+.c3 .timer { font-family: "Archivo Narrow", sans-serif; font-weight: 700; border: 1.5px solid #fff; padding: 2px 6px; }
+.c3 .eval { background: #fff; color: #2457A6; padding: 3px 6px; font-weight: 800; font-size: 11px; }
+.c3 .box { border: 1.5px solid #2457A6; }
+.c3 .box.x::after { content: "✕"; font-weight: 800; color: #111; font-size: 13px; }
+.c3 .score { display: flex; gap: 3px; }
+.c3 .score span { width: 34px; height: 44px; border: 1.5px solid #2457A6; display: grid; place-items: center; font-size: 28px; font-weight: 800; }
+.c3 .mk { width: 16px; font-weight: 800; }
+.c3 .ok { color: #2457A6; } .c3 .bad { color: #D2232A; }
+.c3 .pts { margin-left: auto; border: 1px solid #2457A6; padding: 1px 6px; font-family: "Archivo Narrow", sans-serif; font-weight: 700; }
+
+/* ---- 4 Odjezdová tabule ---- */
+.c4 { background: #1B1E25; color: #E9EAEE; font-family: "Barlow", sans-serif; }
+.c4 .bar { border-bottom: 2px solid #FFB000; }
+.c4 .bar .t { font-family: "Bebas Neue", sans-serif; font-size: 20px; font-weight: 400; letter-spacing: .04em; color: #FFB000; }
+.c4 .blk { background: #242833; border-radius: 4px; }
+.c4 h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 26px; letter-spacing: .03em; }
+.c4 .dep { display: grid; grid-template-columns: 38px 1fr 34px; gap: 6px; padding: 5px 0; border-bottom: 1px solid #333846; font-size: 11px; align-items: center; }
+.c4 .dep b { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 16px; color: #FFB000; }
+.c4 .btn { background: #FFB000; color: #1B1E25; border-radius: 3px; font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 16px; letter-spacing: .04em; }
+.c4 .btn.alt { background: transparent; color: #FFB000; border: 1px solid #FFB000; }
+.c4 .flap { display: inline-flex; gap: 2px; }
+.c4 .flap span { background: #0F1116; color: #FFB000; font-family: "Bebas Neue", sans-serif; font-size: 22px; width: 18px; text-align: center; border-radius: 2px; position: relative; }
+.c4 .flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #1B1E25; }
+.c4 .chip { background: #242833; border-radius: 3px; font-family: "Bebas Neue", sans-serif; font-size: 14px; }
+.c4 .chip.on { background: #FFB000; color: #1B1E25; }
+.c4 .eval { background: #FFB000; color: #1B1E25; padding: 3px 8px; border-radius: 3px; font-weight: 600; }
+.c4 .box { border: 1.5px solid #FFB000; border-radius: 2px; }
+.c4 .box.x { background: #FFB000; }
+.c4 .score .flap span { font-size: 40px; width: 30px; }
+.c4 .mk { width: 14px; font-weight: 700; }
+.c4 .ok { color: #7BD88F; } .c4 .bad { color: #FF6B5E; }
+.c4 .pts { margin-left: auto; font-family: "Bebas Neue", sans-serif; font-size: 16px; color: #FFB000; }
+
+/* ---- 5 Riso učebnice ---- */
+.c5 { background: #EEEEE8; color: #1A1A2E; font-family: "Literata", serif; }
+.c5 .bar .t { font-family: "Unbounded", sans-serif; font-size: 12px; font-weight: 800; }
+.c5 .blk { position: relative; padding: 14px; border-radius: 0; }
+.c5 .blk.p { background: #FF48B0; }
+.c5 .blk.b { background: #0078BF; color: #fff; }
+.c5 .blk::before { content: ""; position: absolute; inset: 6px -6px -6px 6px; background: #FFE800; z-index: -1; mix-blend-mode: multiply; }
+.c5 .body { isolation: isolate; }
+.c5 h3 { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 20px; }
+.c5 .btn { background: #EEEEE8; color: #1A1A2E; border-radius: 30px; font-family: "Unbounded", sans-serif; font-size: 10px; font-weight: 500; }
+.c5 .chip { border: 1.5px solid #1A1A2E; border-radius: 50%; font-family: "Unbounded", sans-serif; font-size: 9px; padding: 5px 6px; }
+.c5 .chip.on { background: #FF48B0; }
+.c5 .timer { font-family: "Unbounded", sans-serif; font-weight: 800; background: #FFE800; padding: 2px 8px; }
+.c5 .eval { background: #0078BF; color: #fff; padding: 3px 8px; border-radius: 30px; font-family: "Unbounded", sans-serif; font-size: 9px; }
+.c5 .box { border: 1.5px solid #1A1A2E; border-radius: 50%; }
+.c5 .box.x { background: #FF48B0; }
+.c5 .score { font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 50px; color: #0078BF; text-shadow: 3px 3px 0 #FF48B0; line-height: 1; }
+.c5 .mk { width: 14px; font-weight: 700; font-family: "Unbounded", sans-serif; }
+.c5 .ok { color: #0078BF; } .c5 .bad { color: #E0007A; }
+.c5 .pts { margin-left: auto; font-family: "Unbounded", sans-serif; font-size: 10px; background: #FFE800; padding: 1px 6px; }
+
+/* ---- Sešit 2.0 (výsledek 5 kol) – světlý papír ---- */
+.s2 { background: #FAFBFD; color: #262A33; font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; }
+.s2 .bar { border-bottom: 1px solid #D6E0F0; }
+.s2 .bar .t, .s2 h3 { font-family: "Bricolage Grotesque", sans-serif; }
+.s2 .page { flex: 1; display: grid; grid-template-columns: 34px 1fr; overflow: hidden; }
+.s2 .margin { border-right: 1.5px solid #E8A3A0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 10px; font-family: "Archivo Narrow", sans-serif; font-weight: 700; color: #1D3378; }
+.s2 .body { padding-left: 10px; }
+.s2 .blk { background: #fff linear-gradient(#E1E8F4 1px, transparent 1px) 0 0/14px 14px, linear-gradient(90deg, #E1E8F4 1px, transparent 1px) 0 0/14px 14px; box-shadow: 2px 4px 10px rgba(29,51,120,.08); border-radius: 3px; }
+.s2 .blk.lined { background: #fff linear-gradient(#E1E8F4 1px, transparent 1px) 0 0/100% 14px; }
+.s2 h3 { color: #1D3378; font-size: 22px; }
+.s2 .btn { border: 1.5px solid #1D3378; color: #1D3378; background: #fff; border-radius: 6px; position: relative; }
+.s2 .btn.cj { background: linear-gradient(transparent 55%, #6EC1FF 55%, #6EC1FF 85%, transparent 85%), #fff; }
+.s2 .btn.m { background: linear-gradient(transparent 55%, #FF8DC4 55%, #FF8DC4 85%, transparent 85%), #fff; }
+.s2 .tabs { display: flex; gap: 3px; }
+.s2 .tabs span { font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 10px; padding: 2px 6px; border-radius: 4px 4px 0 0; background: #E1E8F4; color: #1D3378; }
+.s2 .tabs span.on { background: #1D3378; color: #fff; }
+.s2 .digits { display: inline-flex; gap: 2px; }
+.s2 .digits span { border: 1.5px solid #1D3378; width: 15px; height: 20px; display: grid; place-items: center; font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 14px; color: #1D3378; background: #fff; }
+.s2 .digits.low span { background: #FFE45E; }
+.s2 .eval { background: #1D3378; color: #fff; padding: 4px 8px; border-radius: 6px; font-weight: 700; }
+.s2 .pdf { flex: 1; background: #fff; margin: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.15); padding: 10px; display: grid; gap: 6px; align-content: start; }
+.s2 .pdf i { display: block; height: 6px; background: #E4E6EB; border-radius: 3px; }
+.s2 .sheet { background: #fff; border-top: 2px solid #2457A6; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 16px rgba(0,0,0,.12); padding: 6px 10px 10px; }
+.s2 .grab { width: 34px; height: 4px; background: #C7CDD9; border-radius: 2px; margin: 0 auto 6px; }
+.s2 .arch { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.s2 .arch span { border: 1px solid #2457A6; font-family: "Archivo Narrow", sans-serif; font-weight: 700; font-size: 10px; text-align: center; padding: 3px 0; color: #2457A6; }
+.s2 .arch span.done { background: #E1E8F4; }
+.s2 .arch span.on { background: #FFE45E; border-color: #C9A900; color: #262A33; }
+.s2 .score { font-family: "Caveat", cursive; color: #C8302B; font-size: 46px; border: 3px solid #C8302B; border-radius: 50%; padding: 6px 18px; align-self: flex-start; transform: rotate(-4deg); }
+.s2 .mk { font-family: "Caveat", cursive; font-size: 20px; width: 18px; }
+.s2 .ok { color: #2E7D4F; } .s2 .bad { color: #C8302B; }
+.s2 .pts { font-family: "Caveat", cursive; font-size: 18px; color: #C8302B; }
+
+/* ---- Sešit 2.0 – tmavý režim = tabule ---- */
+.s2.dark { background: #22342B; color: #ECEDE4; }
+.s2.dark .bar { border-bottom-color: rgba(236,237,228,.18); }
+.s2.dark .margin { border-right-color: rgba(242,162,181,.6); color: #F5D76E; }
+.s2.dark .blk, .s2.dark .blk.lined { background: rgba(236,237,228,.06) linear-gradient(rgba(236,237,228,.07) 1px, transparent 1px) 0 0/14px 14px; box-shadow: none; border: 1px solid rgba(236,237,228,.15); }
+.s2.dark h3 { color: #ECEDE4; }
+.s2.dark .btn { background: transparent; border-color: #ECEDE4; color: #ECEDE4; }
+.s2.dark .btn.cj { background: linear-gradient(transparent 55%, rgba(110,193,255,.45) 55%, rgba(110,193,255,.45) 85%, transparent 85%); }
+.s2.dark .btn.m { background: linear-gradient(transparent 55%, rgba(255,141,196,.45) 55%, rgba(255,141,196,.45) 85%, transparent 85%); }
+.s2.dark .tabs span { background: rgba(236,237,228,.12); color: #ECEDE4; }
+.s2.dark .tabs span.on { background: #F5D76E; color: #22342B; }
+.s2.dark .digits span { border-color: #ECEDE4; color: #ECEDE4; background: transparent; }
+.s2.dark .digits.low span { background: #F5D76E; color: #22342B; }
+.s2.dark .eval { background: #F5D76E; color: #22342B; }
+.s2.dark .score { color: #F2A2B5; border-color: #F2A2B5; }
+.s2.dark .pts, .s2.dark .bad { color: #F2A2B5; } .s2.dark .ok { color: #B8E0A8; }
+
+/* ---- návrhy rámečku předmětu ---- */
+.frames { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.fr { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; }
+.fr-demo { padding: 18px 14px; display: grid; gap: 10px; background: #fff linear-gradient(#E1E8F4 1px, transparent 1px) 0 0/14px 14px, linear-gradient(90deg, #E1E8F4 1px, transparent 1px) 0 0/14px 14px; }
+.fr-demo.dk { background: #22342B linear-gradient(rgba(236,237,228,.07) 1px, transparent 1px) 0 0/14px 14px; }
+.fr-cap { padding: 10px 14px; font-size: .85rem; line-height: 1.45; }
+.fr-cap b { display: block; font-size: 1rem; margin-bottom: 2px; }
+.sb { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 16px; padding: 12px; text-align: center; color: #1D3378; background: #fff; position: relative; border-radius: 6px; }
+.dk .sb { color: #ECEDE4; background: transparent; }
+/* A – rámeček tažený zvýrazňovačem */
+.fa .sb { border: 4px solid var(--hl); }
+/* B – propiskový rámeček + zvýrazněná plocha */
+.fb .sb { border: 1.5px solid #1D3378; background: color-mix(in srgb, var(--hl) 45%, #fff); }
+.dk.fb .sb, .fb .dk .sb { border-color: #ECEDE4; background: color-mix(in srgb, var(--hl) 35%, transparent); }
+/* C – ručně obtaženo: propiska + posunutý stín zvýrazňovače */
+.fc .sb { border: 1.5px solid #1D3378; box-shadow: 5px 5px 0 var(--hl); }
+.dk .fc-x .sb, .fc .dk .sb { border-color: #ECEDE4; }
+/* D – barevný pruh na okraji jako záložka rozřazovače */
+.fd .sb { border: 1.5px solid #1D3378; border-left: 12px solid var(--hl); text-align: left; padding-left: 14px; }
+.fd .dk .sb { border-color: #ECEDE4; border-left-color: var(--hl); }
+.fa .dk .sb { border-color: var(--hl); }
+.fb .dk .sb { border-color: #ECEDE4; }
+.hl-cj { --hl: #6EC1FF; } .hl-m { --hl: #FF8DC4; }
+
+@media (prefers-reduced-motion: no-preference) { .pick { transition: background .15s, color .15s; } }
+</style>
+
+<div class="wrap">
+  <h1>Koncepty vzhledu</h1>
+  <p class="lead">Nahoře je výsledek pěti kol zpřesňování (Sešit 2.0), pod ním pět výchozích konceptů z prvního kola. U každého je hlavní stránka, rozpracovaná úloha s časomírou a vyhodnocení. Volba se zobrazí dole, abys mi ji mohl napsat.</p>
+  <section class="concept" id="ramecek">
+    <div class="c-head"><span class="c-num">★</span><h2>Rámeček předmětu – čeština modrá, matematika růžová</h2></div>
+    <p class="c-desc">Čtyři způsoby, jak vybarvit tlačítko předmětu na hlavní stránce. Stejný styl dostane i štítek předmětu v seznamu roků a v záhlaví testu. Spodní řádek každé varianty je tmavý režim (tabule).</p>
+    <div class="frames">
+      <div class="fr fa"><div class="fr-demo"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-demo dk"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-cap"><b>A · Obtaženo zvýrazňovačem</b>Silný barevný rámeček, plocha zůstává bílá. Nejvýraznější rozlišení předmětů.</div>
+        <button class="pick" id="pick-fa" type="button" aria-pressed="false" data-frame="A – obtaženo zvýrazňovačem">Vybrat A</button></div>
+      <div class="fr fb"><div class="fr-demo"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-demo dk"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-cap"><b>B · Zvýrazněná plocha</b>Tenký rámeček propiskou, celé tlačítko přejeté zvýrazňovačem. Nejměkčí, nejvíc „sešitové“.</div>
+        <button class="pick" id="pick-fb" type="button" aria-pressed="false" data-frame="B – zvýrazněná plocha">Vybrat B</button></div>
+      <div class="fr fc"><div class="fr-demo"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-demo dk"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-cap"><b>C · Posunutý stín</b>Rámeček propiskou a pod ním mírně posunutý barevný stín, jako by byl tah zvýrazňovače vedle.</div>
+        <button class="pick" id="pick-fc" type="button" aria-pressed="false" data-frame="C – posunutý stín">Vybrat C</button></div>
+      <div class="fr fd"><div class="fr-demo"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-demo dk"><div class="sb hl-cj">Čeština</div><div class="sb hl-m">Matematika</div></div>
+        <div class="fr-cap"><b>D · Záložka na okraji</b>Barevný pruh vlevo jako záložka rozřazovače, zbytek rámečku propiskou. Nejklidnější.</div>
+        <button class="pick" id="pick-fd" type="button" aria-pressed="false" data-frame="D – záložka na okraji">Vybrat D</button></div>
+    </div>
+    <p>Vybraný rámeček: <span id="frame-choice">zatím žádný</span></p>
+  </section>
+  <div id="list"></div>
+  <p>Vybraný koncept: <span id="choice">zatím žádný</span></p>
+</div>
+
+<script>
+const concepts = [
+  { id: 'c1', name: 'Sešit', desc: 'Čtverečkovaný a linkovaný papír, modrá propiska a červená tužka učitele. Výsledek je zakroužkovaný jako opravená písemka. Současná verze aplikace.',
+    fonts: 'Bricolage Grotesque · Atkinson Hyperlegible · Caveat', colors: ['#FAFBFD', '#1D3378', '#C8302B', '#FFE45E'] },
+  { id: 'c2', name: 'Tabule', desc: 'Zelená školní tabule s dřevěným rámem, psaní křídou a barevné křídy pro předměty. Vyhodnocení přidává známku 1–5 jako na vysvědčení.',
+    fonts: 'Patrick Hand · Nunito', colors: ['#26402F', '#F1F1E6', '#F5D76E', '#F2A2B5'] },
+  { id: 'c3', name: 'Záznamový arch', desc: 'Vychází z oficiálního archu CERMAT: modrá formulářová pole, rohové značky, křížky v políčkách a skóre vypsané do kolonek.',
+    fonts: 'Archivo · Archivo Narrow', colors: ['#FFFFFF', '#2457A6', '#111111', '#D2232A'] },
+  { id: 'c4', name: 'Odjezdová tabule', desc: 'Tmavý panel s jantarovými překlápěcími čísly. Testy jsou seřazené jako odjezdy, časomíra je hlavní prvek obrazovky.',
+    fonts: 'Bebas Neue · Barlow', colors: ['#1B1E25', '#FFB000', '#E9EAEE', '#7BD88F'] },
+  { id: 'c5', name: 'Riso učebnice', desc: 'Risografický tisk: přetisk fluorescenční růžové, modré a žluté s mírným posunem, výrazné geometrické nadpisy. Nejhravější varianta.',
+    fonts: 'Unbounded · Literata', colors: ['#EEEEE8', '#FF48B0', '#0078BF', '#FFE800'] },
+];
+
+const icons = '<span class="ic">◷</span><span class="ic">ᛒ</span><span class="ic">⎙</span><span class="ic">◉</span><span class="ic">⇪</span>';
+
+function home(c) {
+  if (c.id === 'c4') return `
+    <div class="bar"><span class="t">Příprava na testy</span>${icons}</div>
+    <div class="body">
+      <div class="blk"><h3>Přijímačky</h3>
+        <div class="dep"><b>2024</b><span>Matematika · 1. řádný</span><b>70′</b></div>
+        <div class="dep"><b>2024</b><span>Čeština · 1. řádný</span><b>60′</b></div>
+        <div class="btns"><span class="btn">Čeština</span><span class="btn">Matematika</span></div></div>
+      <div class="blk"><h3>Maturita</h3>
+        <div class="dep"><b>2026</b><span>Matematika · jaro</span><b>135′</b></div>
+        <div class="btns"><span class="btn alt">Čeština</span><span class="btn alt">Matematika</span></div></div>
+      <div class="small">Marek Valášek · Tomáš Chabada · Todáš</div>
+    </div>`;
+  const sub = c.id === 'c3' ? ['<span class="tag">A</span>', '<span class="tag">B</span>'] : ['', ''];
+  const k1 = c.id === 'c5' ? 'p' : '', k2 = c.id === 'c5' ? 'b' : (c.id === 'c1' ? 'lined' : 'm');
+  return `
+    <div class="bar"><span class="t">Příprava na testy</span>${icons}</div>
+    <div class="body">
+      <div class="blk ${k1}">${sub[0]}<h3>Přijímačky</h3><div class="small">Jednotná přijímací zkouška</div>
+        <div class="btns"><span class="btn">Čeština</span><span class="btn">Matematika</span></div></div>
+      <div class="blk ${k2}">${sub[1]}<h3>Maturita</h3><div class="small">Didaktické testy</div>
+        <div class="btns"><span class="btn">Čeština</span><span class="btn">Matematika</span></div></div>
+      <div class="small">▶ Marek Valášek<br>▶ Tomáš Chabada<br>▶ Todáš Přijímačky nanečisto</div>
+    </div>`;
+}
+
+function test(c) {
+  const timer = c.id === 'c4' ? '<span class="flap"><span>4</span><span>2</span><span>:</span><span>1</span><span>7</span></span>' : '<span class="timer">42:17</span>';
+  const chips = ['1','2','3.1','3.2','4.1','4.2','5.1','5.2','11','12'].map((x, i) => `<span class="chip${i === 8 ? ' on' : ''}">${x}</span>`).join('');
+  const opts = ['A) 12 cm²', 'B) 24 cm²', 'C) 36 cm²', 'D) 48 cm²', 'E) jiný výsledek'].map((o, i) => `<div class="opt"><span class="box${i === 1 ? ' x' : ''}"></span>${o}</div>`).join('');
+  return `
+    <div class="bar"><span class="t">2024 · 1. řádný</span>${timer}<span class="eval">Vyhodnotit</span></div>
+    <div class="body">
+      <div class="chips">${chips}</div>
+      <div class="blk${c.id === 'c5' ? ' p' : ''}">${c.id === 'c3' ? '<span class="tag">Úloha 11</span>' : ''}<h3>Úloha 11</h3>
+        <div class="small">max. 2 body</div>${opts}</div>
+      <div class="small">▶ Videořešení úlohy (od 31:05)</div>
+    </div>`;
+}
+
+function result(c) {
+  let score = `<div class="score">38/50</div>`;
+  if (c.id === 'c3') score = '<div class="row"><div class="score"><span>3</span><span>8</span></div><b>/ 50 bodů</b></div>';
+  if (c.id === 'c4') score = '<div class="score"><span class="flap"><span>3</span><span>8</span></span></div><div class="small">z 50 bodů · 76 %</div>';
+  if (c.id === 'c2') score = '<div class="row"><div class="score">38/50</div><div class="grade">2</div></div>';
+  const rows = [['1', true, '1/1'], ['2', true, '2/2'], ['3.1', false, '0/2'], ['11', true, '2/2'], ['15', false, '1/3']]
+    .map(([id, ok, p]) => `<div class="res"><span class="mk ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span>Úloha ${id}<span class="pts">${p} b.</span></div>`).join('');
+  return `
+    <div class="bar"><span class="t">Vyhodnocení</span></div>
+    <div class="body">
+      <div class="blk${c.id === 'c5' ? ' b' : ''}">${c.id === 'c3' ? '<span class="tag">Výsledek</span>' : ''}${score}
+        <div class="small">Nový osobní rekord</div></div>
+      ${rows}
+    </div>`;
+}
+
+// ---- Sešit 2.0 ----
+const s2home = dark => `
+  <div class="bar"><span class="t">Příprava na testy</span>${icons}</div>
+  <div class="page"><div class="margin"><span>Ř</span><span>M</span></div>
+  <div class="body">
+    <div class="blk"><h3>Přijímačky</h3><div class="small">Jednotná přijímací zkouška</div>
+      <div class="btns"><span class="btn cj">Čeština</span><span class="btn m">Matematika</span></div></div>
+    <div class="blk lined"><h3>Maturita</h3><div class="small">Didaktické testy</div>
+      <div class="btns"><span class="btn cj">Čeština</span><span class="btn m">Matematika</span></div></div>
+    <div class="tabs"><span class="on">2024</span><span>2023</span><span>2022</span><span>2021</span></div>
+    <div class="small">▶ Marek Valášek · ▶ Tomáš Chabada · ▶ Todáš</div>
+  </div></div>`;
+const s2test = () => {
+  const cells = ['1','2','3.1','3.2','4.1','4.2','4.3','5.1','5.2','6.1','6.2','7.1','7.2','8.1','8.2','9','10','11','12','13']
+    .map((x, i) => `<span class="${i === 17 ? 'on' : (i < 9 ? 'done' : '')}">${x}</span>`).join('');
+  return `
+  <div class="bar"><span class="t">2024 · 1. řádný</span><span class="digits low"><span>0</span><span>4</span><span>:</span><span>5</span><span>8</span></span><span class="eval">Vyhodnotit</span></div>
+  <div class="pdf"><b>MATEMATIKA 9</b><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><br><b>Úloha 11</b><i></i><i style="width:70%"></i><i style="width:85%"></i></div>
+  <div class="sheet"><div class="grab"></div><div class="small" style="margin-bottom:6px">Záznamový arch · úloha 11 · max. 2 b.</div>
+    <div class="row" style="margin-bottom:8px"><span class="box" style="border:1.5px solid #2457A6;width:16px;height:16px"></span>A <span class="box" style="border:1.5px solid #2457A6;width:16px;height:16px;background:#2457A6"></span>B <span class="box" style="border:1.5px solid #2457A6;width:16px;height:16px"></span>C <span class="box" style="border:1.5px solid #2457A6;width:16px;height:16px"></span>D <span class="box" style="border:1.5px solid #2457A6;width:16px;height:16px"></span>E</div>
+    <div class="arch">${cells}</div></div>`;
+};
+const s2result = () => {
+  const rows = [['1', true, '1/1'], ['2', true, '2/2'], ['3.1', false, '0/2'], ['11', true, '2/2'], ['15', false, '1/3']]
+    .map(([id, ok, p]) => `<div class="res"><span class="mk ${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span>Úloha ${id}</div>`).join('');
+  const pts = ['1','2','0','2','1'].map(p => `<span class="pts">${p}</span>`).join('');
+  return `
+  <div class="bar"><span class="t">Vyhodnocení</span></div>
+  <div class="page"><div class="margin" style="gap:14px;padding-top:120px">${pts}</div>
+  <div class="body"><div class="blk"><div class="score">38/50</div><div class="small">76 % · nový osobní rekord</div></div>${rows}</div></div>`;
+};
+
+const list = document.getElementById('list');
+{
+  const sec = document.createElement('section');
+  sec.className = 'concept';
+  sec.innerHTML = `
+    <div class="c-head"><span class="c-num">★</span><h2>Sešit 2.0 – výsledek pěti kol</h2></div>
+    <p class="c-desc">Vybraný Sešit zpřesněný v pěti kolech: světlý režim je papír, tmavý je tabule. Červená patří jen hodnocení, předměty rozlišuje zvýrazňovač (čeština růžová, matematika žlutá). Časomíra a body jsou v políčkách jako na archu CERMAT, body se píšou na okraj. Na telefonu je zadání přes celou obrazovku a odpovědi ve vysouvacím panelu ve tvaru záznamového archu.</p>
+    <div class="specs"><span class="spec">Písmo: Bricolage Grotesque · Atkinson Hyperlegible Next · Archivo Narrow · Caveat</span>
+      <span class="spec">Barvy: ${['#FAFBFD','#1D3378','#C8302B','#FF9CC8','#FFE45E','#22342B'].map(x => `<span class="sw" style="background:${x}"></span>`).join('')}</span></div>
+    <div class="phones">
+      <div class="ph-col"><div class="phone s2">${s2home()}</div><span class="ph-label">Hlavní stránka</span></div>
+      <div class="ph-col"><div class="phone s2">${s2test()}</div><span class="ph-label">Test (telefon)</span></div>
+      <div class="ph-col"><div class="phone s2">${s2result()}</div><span class="ph-label">Vyhodnocení</span></div>
+      <div class="ph-col"><div class="phone s2 dark">${s2home()}</div><span class="ph-label">Tmavý režim – tabule</span></div>
+    </div>
+    <button class="pick" id="pick-s2" type="button" aria-pressed="false">Vybrat Sešit 2.0</button>`;
+  list.appendChild(sec);
+}
+concepts.forEach((c, i) => {
+  const sec = document.createElement('section');
+  sec.className = 'concept';
+  sec.innerHTML = `
+    <div class="c-head"><span class="c-num">${i + 1}</span><h2>${c.name}</h2></div>
+    <p class="c-desc">${c.desc}</p>
+    <div class="specs"><span class="spec">Písmo: ${c.fonts}</span>
+      <span class="spec">Barvy: ${c.colors.map(x => `<span class="sw" style="background:${x}"></span>`).join('')}</span></div>
+    <div class="phones">
+      <div class="ph-col"><div class="phone ${c.id}">${home(c)}</div><span class="ph-label">Hlavní stránka</span></div>
+      <div class="ph-col"><div class="phone ${c.id}">${test(c)}</div><span class="ph-label">Test</span></div>
+      <div class="ph-col"><div class="phone ${c.id}">${result(c)}</div><span class="ph-label">Vyhodnocení</span></div>
+    </div>
+    <button class="pick" id="pick-${c.id}" type="button" aria-pressed="false">Vybrat koncept ${i + 1}</button>`;
+  list.appendChild(sec);
+});
+concepts.unshift({ id: 's2', name: 'Sešit 2.0' }); // pořadí odpovídá tlačítkům výběru
+document.getElementById('ramecek').addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  document.querySelectorAll('#ramecek .pick').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  document.getElementById('frame-choice').textContent = b.dataset.frame;
+});
+list.addEventListener('click', e => {
+  const b = e.target.closest('.pick'); if (!b) return;
+  const picks = [...list.querySelectorAll('.pick')];
+  picks.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  const idx = picks.indexOf(b);
+  document.getElementById('choice').textContent = concepts[idx].name;
+  try { localStorage.setItem('koncept', String(idx)); } catch (_) {}
+});
+try { const s = localStorage.getItem('koncept'); if (s !== null) list.querySelectorAll('.pick')[+s]?.click(); } catch (_) {}
+// Sešit 2.0: čeština modrá, matematika růžová
+document.querySelectorAll('.s2 .btn.cj').forEach(el => el.style.setProperty('--x', '1'));
+</script>

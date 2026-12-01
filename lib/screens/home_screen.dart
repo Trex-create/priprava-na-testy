@@ -104,22 +104,15 @@ class _ExamBlock extends StatelessWidget {
           Row(children: [
             for (final s in Subject.values) ...[
               Expanded(
-                child: OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(56),
-                    backgroundColor: Theme.of(context).cardTheme.color,
-                    side: BorderSide(color: cs.primary, width: 1.4),
-                    textStyle: tt.titleMedium,
-                  ),
-                  icon: Icon(s == Subject.cestina ? Icons.menu_book_outlined : Icons.calculate_outlined),
-                  label: Text(subjectLabel(s)),
+                child: SubjectButton(
+                  subject: s,
                   onPressed: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => SubjectScreen(exam: exam, subject: s)),
                   ),
                 ),
               ),
-              if (s == Subject.cestina) const SizedBox(width: 12),
+              if (s == Subject.cestina) const SizedBox(width: 14),
             ],
           ]),
         ]),

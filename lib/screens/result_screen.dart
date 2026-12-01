@@ -137,7 +137,7 @@ class _ResultScreenState extends State<ResultScreen> {
               if (widget.timeUp) const Text('Čas vypršel – test byl vyhodnocen automaticky.'),
               Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 16, children: [
                 RedPenScore(points: r.points, max: r.maxPoints),
-                Text('${r.percent.toStringAsFixed(0)} %', style: handwritten(size: 44)),
+                Text('${r.percent.toStringAsFixed(0)} %', style: handwritten(size: 44, color: gradeRed(context))),
               ]),
               const SizedBox(height: 8),
               Text(widget.test.title, style: Theme.of(context).textTheme.titleMedium),
@@ -158,20 +158,23 @@ class _ResultScreenState extends State<ResultScreen> {
   Widget _row(TaskResult x, ColorScheme cs) {
     final t = x.task;
     final ok = x.fullyCorrect;
-    final color = x.needsManual ? cs.onSurface : (ok ? Pen.ok : Pen.red);
+    final red = gradeRed(context);
+    final color = x.needsManual ? cs.onSurface : (ok ? gradeOk(context) : red);
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        // body „na okraji“ červenou tužkou, jako u opravené písemky
+        child: MarginRow(
+          margin: Text('${x.points}/${t.points}', style: handwritten(size: 24, color: color)),
+          child: Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             SizedBox(
               width: 30,
               child: x.needsManual ? const Icon(Icons.edit_outlined) : PenMark(ok: ok),
             ),
             Text('Úloha ${t.id}', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(width: 12),
-            // body „na okraj“ červenou tužkou, jako u opravené písemky
-            Text('${x.points}/${t.points} b.', style: handwritten(size: 26, color: color)),
             const Spacer(),
             IconButton(
               tooltip: 'Videořešení úlohy',
@@ -182,9 +185,9 @@ class _ResultScreenState extends State<ResultScreen> {
           if (!x.needsManual) ...[
             Text('Tvoje odpověď: ${_userAnswer(t)}',
                 style: TextStyle(
-                  color: ok ? null : Pen.red,
+                  color: ok ? null : red,
                   decoration: ok ? null : TextDecoration.lineThrough,
-                  decorationColor: Pen.red,
+                  decorationColor: red,
                   decorationThickness: 2,
                 )),
             Text('Správně: ${correctAnswerText(t)}', style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -205,7 +208,9 @@ class _ResultScreenState extends State<ResultScreen> {
             padding: const EdgeInsets.only(top: 4),
             child: Text('Postup: ${t.solution}', style: Theme.of(context).textTheme.bodySmall),
           ),
-        ]),
+            ]),
+          ),
+        ),
       ),
     );
   }

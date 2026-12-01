@@ -29,8 +29,8 @@ class MusicService {
       };
 
   static Future<String?> pickFile() async {
-    final r = await FilePicker.platform.pickFiles(type: FileType.audio);
-    final path = r?.files.single.path;
+    final files = await FilePicker.pickFiles(type: FileType.audio);
+    final path = files.isEmpty ? null : files.first.path;
     if (path != null) await Store.I.setMusicFile(path);
     return path;
   }
