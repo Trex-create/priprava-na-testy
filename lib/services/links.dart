@@ -4,25 +4,16 @@ import 'package:url_launcher/url_launcher.dart';
 import '../config.dart';
 import '../models.dart';
 
-/// Přidá k YouTube odkazu časovou značku (sekundy) – YouTube aplikace i web
-/// pak začnou přehrávat přesně od začátku řešení úlohy.
-String withTimestamp(String url, int? seconds) {
-  if (seconds == null || seconds <= 0) return url;
-  final u = Uri.parse(url);
-  final q = Map<String, String>.from(u.queryParameters)..['t'] = '${seconds}s';
-  return u.replace(queryParameters: q).toString();
-}
-
-/// Odkaz na video k úloze; když přesný čas ještě není v datech,
-/// otevře se vyhledávání na kanálu.
-String videoUrlFor(TestEntry test, TestContent? content, TaskDef? task) {
-  final base = task?.videoUrl ?? content?.videoUrl;
-  if (base != null) return withTimestamp(base, task?.videoT);
+/// Když k testu není videořešení celého testu v katalogu, hledá se na kanálu
+/// podle roku, termínu a typu zkoušky.
+String videoSearchUrl(TestEntry test) {
   final channel = test.subject == Subject.matematika ? kChannels[0].url : kChannels[1].url;
-  final q = Uri.encodeQueryComponent(
-      '${examLabel(test.exam)} ${subjectLabel(test.subject)} ${test.year} ${test.term}${task != null ? ' úloha ${task.id}' : ''}');
+  final q = Uri.encodeQueryComponent('${examLabel(test.exam)} ${subjectLabel(test.subject)} ${test.year} ${test.term} řešení');
   return '$channel/search?query=$q';
 }
+
+/// PDF s řešením: oficiální klíč, jinak stránka s řešením, jinak zadání.
+String? solutionPdfUrl(TestEntry test) => test.pdfKey ?? test.solutionPage ?? test.pdfTest;
 
 Future<bool> openExternal(String url) =>
     launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);

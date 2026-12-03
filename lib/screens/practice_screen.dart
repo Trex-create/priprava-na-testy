@@ -3,7 +3,9 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../config.dart';
 import '../models.dart';
@@ -97,7 +99,8 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
           const Text('Se startem testu se spustí ruch třídy (ztlumíš ho ikonou reproduktoru). '
               'Během testu se potlačí oznámení. Když aplikaci opustíš na déle než 30 s, test se pozastaví.'),
           const SizedBox(height: 6),
-          const Text('Videořešení úloh se zobrazí až po vyhodnocení.'),
+          const Text('Videořešení celého testu a PDF s řešením se zobrazí až po vyhodnocení. '
+              'Displej zůstane během testu rozsvícený.'),
           if (_content == null) ...[
             const SizedBox(height: 10),
             const Text('Klíč tohoto testu zatím není v aplikaci – po vyhodnocení si body sečteš podle oficiálního klíče.',
@@ -155,7 +158,21 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
     _testTotal = _remaining;
     setState(() => _started = true);
     MusicService.startWithTest(); // zvuk startuje současně s časomírou
+    _keepScreenOn(true);
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  /// Displej zůstane během testu rozsvícený. Systém může zámek uvolnit
+  /// (přechod na pozadí) – po návratu do aplikace se znovu zapne.
+  /// Když zařízení zámek nepodporuje, test běží dál bez něj.
+  Future<void> _keepScreenOn(bool on) async {
+    try {
+      if (on) {
+        if (!await WakelockPlus.enabled) await WakelockPlus.enable();
+      } else {
+        await WakelockPlus.disable();
+      }
+    } catch (_) {}
   }
 
   void _tick() {
@@ -181,6 +198,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!_started || _finished) return;
     if (state == AppLifecycleState.resumed) {
+      _keepScreenOn(true); // obnovení zámku displeje po návratu
       _awayTimer?.cancel();
       _awayTimer = null;
       if (_cheatPending && !_quizOpen) _showCheatQuiz();
@@ -231,6 +249,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
   Future<void> _cleanup() async {
     _ticker?.cancel();
     _awayTimer?.cancel();
+    await _keepScreenOn(false);
     if (_dndOn) {
       _dndOn = false;
       await SystemBridge.setDnd(false);
@@ -280,13 +299,14 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
           const SizedBox(height: 8),
           Wrap(spacing: 8, children: [
             if (test.pdfKey != null)
-              OutlinedButton.icon(icon: const Icon(Icons.key), label: const Text('Klíč (PDF)'),
+              OutlinedButton.icon(icon: const Icon(Icons.picture_as_pdf_outlined), label: const Text('Klíč (PDF)'),
                   onPressed: () => openExternal(test.pdfKey!)),
             if (test.solutionPage != null)
               OutlinedButton.icon(icon: const Icon(Icons.public), label: const Text('Řešení na webu'),
                   onPressed: () => openExternal(test.solutionPage!)),
-            OutlinedButton.icon(icon: const Icon(Icons.smart_display_outlined), label: const Text('Videorozbor'),
-                onPressed: () => openExternal(videoUrlFor(test, null, null))),
+            for (final v in test.videos)
+              OutlinedButton.icon(icon: const Icon(Icons.smart_display_outlined, color: Colors.red),
+                  label: Text('Videořešení · ${v.channel}'), onPressed: () => openExternal(v.url)),
           ]),
           const SizedBox(height: 8),
           TextField(
@@ -503,19 +523,23 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       );
     }
     if (_pages.isEmpty) return const Center(child: CircularProgressIndicator());
+    // Kolečko myši na PC jen posouvá stránky – InteractiveViewer by ho
+    // přebíral jako zoom. Přiblížení dvěma prsty zůstává jen na telefonu.
+    final touch = !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
     return ListView.builder(
       padding: const EdgeInsets.all(8),
       itemCount: _pages.length,
-      itemBuilder: (_, i) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: InteractiveViewer(
-          maxScale: 4,
-          child: DecoratedBox(
-            decoration: const BoxDecoration(color: Colors.white, boxShadow: [BoxShadow(blurRadius: 2, color: Colors.black26)]),
-            child: Image.memory(_pages[i], fit: BoxFit.contain),
-          ),
-        ),
-      ),
+      itemBuilder: (_, i) {
+        final page = DecoratedBox(
+          decoration: const BoxDecoration(color: Colors.white, boxShadow: [BoxShadow(blurRadius: 2, color: Colors.black26)]),
+          child: Image.memory(_pages[i], fit: BoxFit.contain),
+        );
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: touch ? InteractiveViewer(maxScale: 4, child: page) : page,
+        );
+      },
     );
   }
 

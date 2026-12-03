@@ -1,5 +1,5 @@
 // Vyhodnocení: body u každé úlohy, chyby červeně s křížkem, uložení
-// nejlepšího skóre, videa k úlohám a PDF protokol k tisku.
+// nejlepšího skóre, videořešení celého testu, PDF s řešením a protokol k tisku.
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -20,13 +20,11 @@ class ResultScreen extends StatefulWidget {
     required this.content,
     required this.answers,
     this.timeUp = false,
-    this.fromPhoto = false,
   });
   final TestEntry test;
   final TestContent content;
   final Map<String, String> answers;
   final bool timeUp;
-  final bool fromPhoto;
 
   @override
   State<ResultScreen> createState() => _ResultScreenState();
@@ -126,9 +124,31 @@ class _ResultScreenState extends State<ResultScreen> {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.fromPhoto ? 'Vyhodnocení záznamového archu' : 'Vyhodnocení'),
+        title: const Text('Vyhodnocení'),
         actions: [
-          IconButton(tooltip: 'PDF protokol / tisk', icon: const Icon(Icons.picture_as_pdf_outlined), onPressed: _protocolPdf),
+          IconButton(tooltip: 'Vytisknout protokol', icon: const Icon(Icons.print_outlined), onPressed: _protocolPdf),
+          // vpravo nahoře: videořešení celého testu (každý kanál zvlášť) + PDF s řešením
+          if (widget.test.videos.isEmpty)
+            IconButton(
+              tooltip: 'Hledat videořešení testu na YouTube',
+              icon: const Icon(Icons.smart_display_outlined),
+              onPressed: () => openExternal(videoSearchUrl(widget.test)),
+            ),
+          for (final (i, v) in widget.test.videos.indexed)
+            IconButton(
+              tooltip: 'Videořešení celého testu – ${v.channel}${widget.test.videos.length > 1 ? ' (${i + 1})' : ''}',
+              icon: const Icon(Icons.smart_display, color: Color(0xFFE62117)),
+              onPressed: () => openExternal(v.url),
+            ),
+          if (solutionPdfUrl(widget.test) != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: IconButton(
+                tooltip: widget.test.pdfKey != null ? 'Řešení (klíč) v PDF' : 'Řešení testu',
+                icon: const Icon(Icons.picture_as_pdf, color: Color(0xFFC8302B)),
+                onPressed: () => openExternal(solutionPdfUrl(widget.test)!),
+              ),
+            ),
         ],
       ),
       body: ListView(padding: const EdgeInsets.all(12), children: [
@@ -176,12 +196,6 @@ class _ResultScreenState extends State<ResultScreen> {
               child: x.needsManual ? const Icon(Icons.edit_outlined) : PenMark(ok: ok),
             ),
             Text('Úloha ${t.id}', style: Theme.of(context).textTheme.titleMedium),
-            const Spacer(),
-            IconButton(
-              tooltip: 'Videořešení úlohy',
-              icon: const Icon(Icons.smart_display_outlined, color: Colors.red),
-              onPressed: () => openExternal(videoUrlFor(widget.test, widget.content, t)),
-            ),
           ]),
           if (!x.needsManual) ...[
             Text('Tvoje odpověď: ${_userAnswer(t)}',

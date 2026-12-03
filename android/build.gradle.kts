@@ -23,7 +23,19 @@ tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
 
-// Lint v release buildu padá na chybě v pluginu image_picker (bug lintu) – kontrolu vypneme.
+// Lint v release buildu padá na chybách v pluginech (bug lintu) – kontrolu vypneme.
 subprojects {
     tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+}
+
+// Starší pluginy (flutter_blue_plus) se kompilují proti Android 33, ale novější
+// knihovny AndroidX vyžadují aspoň 34 – zvedneme compileSdk všem pluginům.
+subprojects {
+    val bump: Project.() -> Unit = {
+        val android = extensions.findByName("android")
+        if (android is com.android.build.api.dsl.LibraryExtension) {
+            if ((android.compileSdk ?: 0) < 36) android.compileSdk = 36
+        }
+    }
+    if (state.executed) bump() else afterEvaluate { bump() }
 }

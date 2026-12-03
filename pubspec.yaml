@@ -19,10 +19,9 @@ dependencies:
   printing: ^5.13.2                # systémový tisk, náhled, rasterizace PDF
   audioplayers: ^6.1.0             # hudba na pozadí (lokální soubor)
   file_picker: ^13.4.1              # výběr vlastního audio souboru
-  permission_handler: ^11.3.1      # kamera, Bluetooth, oznámení
-  image_picker: ^1.1.2             # focení záznamového archu (Android)
-  google_mlkit_text_recognition: ^0.14.0  # OCR (Android)
+  permission_handler: ^11.3.1      # Bluetooth, oznámení
   flutter_blue_plus: ^1.34.5       # vyhledání Bluetooth tiskáren (Android)
+  wakelock_plus: ^1.8.2
 
 dev_dependencies:
   flutter_test:

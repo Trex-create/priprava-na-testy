@@ -12,13 +12,13 @@ doplněk v Kotlinu (režim Nerušit a oznámení).
 | Funkce | Řešení |
 |---|---|
 | Lokální úložiště | `shared_preferences` |
-| Videa s časem (bez vložení do aplikace) | `url_launcher` → YouTube aplikace / prohlížeč s `&t=…s` |
+| Videořešení celého testu (bez vložení do aplikace) | `url_launcher` → YouTube aplikace / prohlížeč; odkazy v `catalog.json` (`videos`) |
 | Sdílení | `mailto:` s předvyplněným e-mailem a odkazem na GitHub Releases |
 | Tisk Wi-Fi / LAN | vlastní IPP klient (port 631) + RAW 9100 + vyhledání v síti |
 | Tisk Bluetooth | Android: vyhledání (`flutter_blue_plus`) a tisk přes tiskovou službu systému; Windows: tiskárna spárovaná v systému |
 | Systémový tisk / náhled | `printing` + `pdf` |
-| Fotoaparát + OCR (jen Android) | `image_picker` + Google ML Kit (offline) + editovatelný záložní formulář |
-| Hudba | YouTube odkazy (otevřou se před startem časomíry) nebo vlastní audio soubor ve smyčce (`audioplayers`) |
+| Rozsvícený displej během testu | `wakelock_plus` (obnoví se po návratu do aplikace) |
+| Ruch třídy | přibalené MP3 ve smyčce (`audioplayers`), startuje s testem, ztlumení ikonou reproduktoru |
 | Potlačení oznámení | Android `NotificationManager` (režim Nerušit, uživatel jednou povolí) |
 
 **Doporučené IDE:** VS Code s rozšířením *Flutter* (lehčí) nebo Android Studio
@@ -55,29 +55,29 @@ sdílení; adresu nastav v `lib/config.dart` (`kDownloadPageUrl`).
 - **Hlavní stránka:** bloky *Přijímačky* a *Maturita* → *Čeština / Matematika* → roky
   → termíny s tlačítky **Procvičit** a **Přidat do tiskové fronty**. U vypracovaných
   testů se zobrazuje nejlepší skóre a ikona resetu, která vynuluje jen lokálně uložené
-  skóre. Dole jsou odkazy na kanály (Marek Valášek, Tomáš Chabada, Todáš) a praktické
+  skóre. Pod bloky je vyhledávání testů podle kódu z 1. strany PDF (např. C9PAD25C0T01),
+  roku a termínu. Dole jsou odkazy na kanály (Marek Valášek, Tomáš Chabada, Todáš) a praktické
   informace k testům.
-- **Horní lišta:** časomíra (čas navíc po 5 min a hudba), tiskárny (Wi-Fi/LAN/Bluetooth),
+- **Horní lišta:** čas navíc (po 5 min), tiskárny (Wi-Fi/LAN/Bluetooth),
   tisk fronty (popup s přepínačem *s řešením* u každého testu a jedním celkovým),
-  fotoaparát (jen Android) a sdílení e-mailem.
+  a sdílení e-mailem.
 - **Procvičit:** zadání v PDF (stáhne se a uloží do cache) a vedle něj odpovědi. Mezi
-  úlohami lze volně přepínat. U každé úlohy je odkaz na videořešení s časem. Časomíru lze
+  úlohami lze volně přepínat. Displej zůstává rozsvícený. Časomíru lze
   během testu posunout o ±5 až 30 min. Pod 15 s se ukáže velký závěrečný odpočet a po něm
   automatické vyhodnocení. Tlačítkem **Vyhodnotit** lze test ukončit kdykoli. Nejlepší
   skóre se uloží.
 - **Kontrola proti podvádění:** když aplikaci opustíš na déle než 30 s, časomíra se
   zastaví, přijde oznámení a po návratu se ukáže „Jestlipak nám tu někdo nepodvádí“.
   Pokračovat jde až po správném určení autora díla.
-- **Záznamový arch (Android):** vyfotíš arch, OCR předvyplní odpovědi a ty je
-  zkontroluješ. Pak se zobrazí body u každé úlohy, chyby červeně s křížkem a PDF protokol
-  k tisku.
+- **Vyhodnocení:** body u každé úlohy, chyby červeně s křížkem, protokol k tisku. Vpravo
+  nahoře je odkaz na videořešení celého testu (Marek Valášek; u ČJ maturit 2021–2022
+  Tomáš Ficza na stejném kanálu) a ikona PDF s oficiálním řešením.
 
 ## Data testů
 
 - `assets/catalog.json`: seznam testů (rok, termín, odkazy na PDF zadání, klíče a archu,
   časový limit).
-- `assets/tests/<id>.json`: úlohy, správné odpovědi, body, dílčí bodování a časy ve
-  videích. Bez tohoto souboru aplikace jede v záložním režimu: zadání plus časomíra a
+- `assets/tests/<id>.json`: úlohy, správné odpovědi, body, dílčí bodování a znění úloh. Bez tohoto souboru aplikace jede v záložním režimu: zadání plus časomíra a
   body si zapíšeš podle oficiálního klíče.
 - `assets/tests/demo-prij-m.json`: ukázkový test s vlastními úlohami. Ukazuje všechny
   typy úloh a automatické hodnocení.
@@ -98,14 +98,9 @@ Postup pro časové značky je popsaný i jako skill pro Claude Code:
 
 ## Známá omezení
 
-- **YouTube hudba:** YouTube neumožňuje přehrávat zvuk mimo vlastní přehrávač. Odkaz se
-  proto otevře před startem časomíry. Na Androidu hraje na pozadí jen s YouTube Premium.
-  Spolehlivá varianta je *vlastní audio soubor*.
 - **Bluetooth tisk:** běžné tiskárny přes Bluetooth přímo PDF nepřijmou. Úloha jde přes
   tiskovou službu systému (Android: aplikace výrobce nebo Mopria; Windows: spárovaná
   tiskárna).
-- **OCR:** spolehlivě čte čitelně psaná čísla a písmena. Zakřížkovaná políčka a horší
-  rukopis je potřeba ve formuláři zkontrolovat.
 - **Potlačení oznámení** vyžaduje jednorázové povolení přístupu k režimu Nerušit. Na
   Windows ho aplikace řídit nemůže.
 - Časové limity v `catalog.json` (`defaults`) ověř pro daný ročník. Pro maturitu se

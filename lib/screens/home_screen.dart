@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import '../config.dart';
@@ -8,7 +6,7 @@ import '../services/links.dart';
 import '../services/storage.dart';
 import '../theme.dart';
 import '../widgets/paper.dart';
-import 'camera_screen.dart';
+import 'practice_screen.dart';
 import 'print_dialog.dart';
 import 'printers_screen.dart';
 import 'subject_screen.dart';
@@ -19,7 +17,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = Platform.isAndroid;
     return Scaffold(
       appBar: AppBar(
         title: const Text(kAppName),
@@ -31,7 +28,7 @@ class HomeScreen extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Tiskárny – Bluetooth, Wi-Fi, LAN',
-            icon: const Icon(Icons.settings_bluetooth),
+            icon: const Icon(Icons.settings_outlined),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrintersScreen())),
           ),
           IconButton(
@@ -39,12 +36,6 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.print_outlined),
             onPressed: () => showPrintDialog(context),
           ),
-          if (isMobile)
-            IconButton(
-              tooltip: 'Vyfotit záznamový arch',
-              icon: const Icon(Icons.photo_camera_outlined),
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CameraScreen())),
-            ),
           IconButton(
             tooltip: 'Sdílet odkaz na PC verzi e-mailem',
             icon: const Icon(Icons.share_outlined),
@@ -75,6 +66,8 @@ class HomeScreen extends StatelessWidget {
                 Expanded(child: blocks[1]),
               ])
             else ...[blocks[0], const SizedBox(height: 16), blocks[1]],
+            const SizedBox(height: 16),
+            const _TestSearch(),
             const SizedBox(height: 16),
             const _ChannelsCard(),
             const SizedBox(height: 16),
@@ -167,6 +160,98 @@ class _ExamBlockState extends State<_ExamBlock> {
           ]),
         ]),
     );
+  }
+}
+
+/// Vyhledávání testů a řešení podle kódu testu (např. C9PAD25C0T01),
+/// roku a názvu termínu.
+class _TestSearch extends StatefulWidget {
+  const _TestSearch();
+
+  @override
+  State<_TestSearch> createState() => _TestSearchState();
+}
+
+class _TestSearchState extends State<_TestSearch> {
+  final _ctl = TextEditingController();
+  Catalog? _catalog;
+  String _q = '';
+
+  @override
+  void initState() {
+    super.initState();
+    Catalog.load().then((c) {
+      if (mounted) setState(() => _catalog = c);
+    });
+  }
+
+  @override
+  void dispose() {
+    _ctl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _q.trim();
+    final hits = q.isEmpty || _catalog == null ? <TestEntry>[] : _catalog!.tests.where((t) => t.matches(q)).toList();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      TextField(
+        controller: _ctl,
+        onChanged: (v) => setState(() => _q = v),
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          prefixIcon: const Icon(Icons.search),
+          hintText: 'Hledat test: kód (C9PAD25C0T01), rok, termín…',
+          border: const OutlineInputBorder(),
+          suffixIcon: q.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: 'Vymazat',
+                  icon: const Icon(Icons.close),
+                  onPressed: () => setState(() {
+                    _ctl.clear();
+                    _q = '';
+                  }),
+                ),
+        ),
+      ),
+      if (q.isNotEmpty)
+        Card(
+          margin: const EdgeInsets.only(top: 8),
+          child: hits.isEmpty
+              ? const ListTile(leading: Icon(Icons.search_off), title: Text('Nic nenalezeno'))
+              : Column(children: [
+                  for (final t in hits.take(25))
+                    ListTile(
+                      dense: true,
+                      leading: Icon(t.subject == Subject.matematika ? Icons.calculate_outlined : Icons.menu_book_outlined,
+                          color: subjectHighlight(t.subject)),
+                      title: Text('${examLabel(t.exam)} · ${subjectLabel(t.subject)} · ${t.yearLabel}'),
+                      subtitle: Text([t.term, if (t.code != null) t.code!].join(' · ')),
+                      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                        if (solutionPdfUrl(t) != null)
+                          IconButton(
+                            tooltip: 'Řešení (PDF)',
+                            icon: const Icon(Icons.picture_as_pdf_outlined),
+                            onPressed: () => openExternal(solutionPdfUrl(t)!),
+                          ),
+                        IconButton(
+                          tooltip: 'Procvičit',
+                          icon: const Icon(Icons.play_arrow_rounded),
+                          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PracticeScreen(test: t))),
+                        ),
+                      ]),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PracticeScreen(test: t))),
+                    ),
+                  if (hits.length > 25)
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text('… a dalších ${hits.length - 25} – upřesni hledání.'),
+                    ),
+                ]),
+        ),
+    ]);
   }
 }
 

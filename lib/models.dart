@@ -23,8 +23,12 @@ class TestEntry {
   final String? pdfSheet;
   final String? solutionPage;
   final String? tasksFile;
+  final String? code; // kód testu z 1. strany PDF, např. C9PAD25C0T01
+  final List<VideoLink> videos; // videořešení celého testu
 
   TestEntry({
+    this.code,
+    this.videos = const [],
     required this.id,
     required this.exam,
     required this.subject,
@@ -59,8 +63,37 @@ class TestEntry {
       pdfSheet: j['pdfSheet'] as String?,
       solutionPage: j['solutionPage'] as String?,
       tasksFile: j['tasksFile'] as String? ?? 'assets/tests/${j['id']}.json',
+      code: j['code'] as String?,
+      videos: ((j['videos'] as List?) ?? [])
+          .map((e) => VideoLink(e['url'] as String, e['channel'] as String? ?? ''))
+          .toList(),
     );
   }
+
+  /// Hledání podle kódu testu, roku a názvu termínu (bez ohledu na diakritiku).
+  bool matches(String query) {
+    final words = foldText(query).split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+    final hay = foldText('${code ?? ''} $year $term ${examLabel(exam)} ${subjectLabel(subject)} $id');
+    return words.every(hay.contains);
+  }
+}
+
+class VideoLink {
+  final String url;
+  final String channel;
+  const VideoLink(this.url, this.channel);
+}
+
+/// Malá písmena bez diakritiky – pro vyhledávání.
+String foldText(String s) {
+  const from = 'áčďéěíňóřšťúůýžäöü';
+  const to = 'acdeeinorstuuyzaou';
+  final b = StringBuffer();
+  for (final ch in s.toLowerCase().split('')) {
+    final i = from.indexOf(ch);
+    b.write(i >= 0 ? to[i] : ch);
+  }
+  return b.toString();
 }
 
 /// words = vypiš slova (bodování: max − počet chyb; chyba = chybějící nebo navíc zapsané slovo)
@@ -96,8 +129,6 @@ class TaskDef {
   final List<SubItem> items;
   final List<List<int>> scoring; // [[počet správně, body], ...]
   final String solution;
-  final int? videoT; // sekunda ve videu, kde začíná řešení
-  final String? videoUrl; // přepíše video testu
 
   TaskDef({
     required this.id,
@@ -110,8 +141,6 @@ class TaskDef {
     this.items = const [],
     this.scoring = const [],
     this.solution = '',
-    this.videoT,
-    this.videoUrl,
   });
 
   factory TaskDef.fromJson(Map<String, dynamic> j) {
@@ -140,8 +169,6 @@ class TaskDef {
       items: items,
       scoring: scoring,
       solution: j['solution'] as String? ?? '',
-      videoT: (j['videoT'] as num?)?.toInt(),
-      videoUrl: j['videoUrl'] as String?,
     );
   }
 
@@ -155,10 +182,8 @@ class TaskDef {
 }
 
 class TestContent {
-  final String? videoUrl;
-  final String? videoChannel;
   final List<TaskDef> tasks;
-  TestContent({this.videoUrl, this.videoChannel, required this.tasks});
+  TestContent({required this.tasks});
 
   int get maxPoints => tasks.fold(0, (a, t) => a + t.points);
 }
@@ -196,10 +221,7 @@ class Catalog {
     try {
       final raw = await rootBundle.loadString(t.tasksFile!);
       final j = jsonDecode(raw) as Map<String, dynamic>;
-      final v = j['video'] as Map<String, dynamic>?;
       return TestContent(
-        videoUrl: v?['url'] as String?,
-        videoChannel: v?['channel'] as String?,
         tasks: (j['tasks'] as List).map((e) => TaskDef.fromJson(e as Map<String, dynamic>)).toList(),
       );
     } catch (_) {
