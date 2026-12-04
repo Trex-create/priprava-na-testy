@@ -28,7 +28,7 @@ subprojects {
     tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
 }
 
-// Starší pluginy (flutter_blue_plus) se kompilují proti Android 33, ale novější
+// Starší pluginy se mohou kompilovat proti Android 33, ale novější
 // knihovny AndroidX vyžadují aspoň 34 – zvedneme compileSdk všem pluginům.
 subprojects {
     val bump: Project.() -> Unit = {

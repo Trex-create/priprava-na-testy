@@ -1,14 +1,11 @@
-// Tisk a správa tiskáren: Wi-Fi/LAN (IPP, RAW 9100, vyhledání v síti),
-// Bluetooth (vyhledání na Androidu, tisk přes tiskovou službu systému)
-// a systémové tiskárny (Windows: včetně tiskáren spárovaných přes Bluetooth).
+// Tisk a správa tiskáren: Wi-Fi/LAN (IPP, RAW 9100, vyhledání v síti)
+// a systémové tiskárny (Windows: všechny tiskárny nainstalované v systému).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:http/http.dart' as http;
-import 'package:permission_handler/permission_handler.dart';
 import 'package:printing/printing.dart';
 
 import 'storage.dart';
@@ -122,32 +119,6 @@ class PrinterService {
     }
   }
 
-  // ---------------- Bluetooth ----------------
-
-  /// Vyhledá Bluetooth zařízení (Android). Na Windows se BT tiskárny párují
-  /// v Nastavení systému a pak se objeví mezi systémovými tiskárnami.
-  static Stream<FoundDevice> scanBluetooth() async* {
-    if (!Platform.isAndroid) return;
-    await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
-    if (!await FlutterBluePlus.isSupported) return;
-    final seen = <String>{};
-    final controller = StreamController<FoundDevice>();
-    final sub = FlutterBluePlus.scanResults.listen((results) {
-      for (final r in results) {
-        final id = r.device.remoteId.str;
-        final name = r.device.platformName.isNotEmpty ? r.device.platformName : r.advertisementData.advName;
-        if (name.isEmpty || !seen.add(id)) continue;
-        controller.add(FoundDevice(id, name, PrinterKind.bluetooth, 'Bluetooth'));
-      }
-    });
-    await FlutterBluePlus.startScan(timeout: const Duration(seconds: 8));
-    Timer(const Duration(seconds: 9), () async {
-      await sub.cancel();
-      await controller.close();
-    });
-    yield* controller.stream;
-  }
-
   // ---------------- systémové tiskárny ----------------
 
   static Future<List<FoundDevice>> systemPrinters() async {
@@ -157,8 +128,7 @@ class PrinterService {
       final l = await Printing.listPrinters();
       return [
         for (final p in l)
-          FoundDevice(p.url, p.name, PrinterKind.system,
-              p.url.toLowerCase().contains('bth') || p.name.toLowerCase().contains('bluetooth') ? 'Bluetooth' : 'Systém')
+          FoundDevice(p.url, p.name, PrinterKind.system, 'Systém')
       ];
     } catch (_) {
       return [];
@@ -166,7 +136,7 @@ class PrinterService {
   }
 
   /// Vytiskne PDF na zvolenou tiskárnu. [printer] == null → systémový dialog
-  /// (Android: tiskové služby – Mopria/výrobce pro Wi-Fi, LAN i Bluetooth).
+  /// (Android: tiskové služby – Mopria nebo aplikace výrobce tiskárny).
   static Future<void> printPdf(SavedPrinter? printer, Uint8List pdf, String jobName) async {
     if (printer == null) {
       await Printing.layoutPdf(onLayout: (_) async => pdf, name: jobName);
@@ -184,10 +154,6 @@ class PrinterService {
           name: jobName,
         );
         if (!ok) throw Exception('Tisk na „${printer.name}“ se nepodařil.');
-      case PrinterKind.bluetooth:
-        // Přímý tisk PDF přes BT neumí běžné tiskárny bez ovladače – úloha jde
-        // do systémové tiskové služby, kde je spárovaná tiskárna k dispozici.
-        await Printing.layoutPdf(onLayout: (_) async => pdf, name: jobName);
     }
   }
 }

@@ -15,13 +15,13 @@ class BestScore {
       BestScore(j['p'] as int, j['m'] as int, DateTime.tryParse(j['w'] as String? ?? '') ?? DateTime.now());
 }
 
-enum PrinterKind { system, ipp, raw9100, bluetooth }
+enum PrinterKind { system, ipp, raw9100 }
 
 class SavedPrinter {
   final String id; // URL systémové tiskárny / host:port / BT adresa
   final String name;
   final PrinterKind kind;
-  final String connection; // 'Wi-Fi', 'LAN', 'Bluetooth', 'Systém'
+  final String connection; // 'Wi-Fi', 'LAN', 'Systém'
   SavedPrinter({required this.id, required this.name, required this.kind, required this.connection});
   Map<String, dynamic> toJson() => {'id': id, 'name': name, 'kind': kind.name, 'conn': connection};
   static SavedPrinter fromJson(Map<String, dynamic> j) => SavedPrinter(
@@ -113,7 +113,9 @@ class Store {
 
   // --- spárované tiskárny ---
   List<SavedPrinter> get printers => (_p.getStringList('printers') ?? [])
-      .map((s) => SavedPrinter.fromJson(jsonDecode(s) as Map<String, dynamic>))
+      .map((s) => jsonDecode(s) as Map<String, dynamic>)
+      .where((j) => j['kind'] != 'bluetooth') // Bluetooth tisk byl odebrán
+      .map(SavedPrinter.fromJson)
       .toList();
   Future<void> savePrinters(List<SavedPrinter> l) =>
       _p.setStringList('printers', l.map((e) => jsonEncode(e.toJson())).toList());

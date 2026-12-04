@@ -29,7 +29,7 @@ class HomeScreen extends StatelessWidget {
             onPressed: () => showDialog(context: context, builder: (_) => const TimeSettingsDialog()),
           ),
           IconButton(
-            tooltip: 'Tiskárny – Bluetooth, Wi-Fi, LAN',
+            tooltip: 'Tiskárny – Wi-Fi, LAN, systémové',
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrintersScreen())),
           ),

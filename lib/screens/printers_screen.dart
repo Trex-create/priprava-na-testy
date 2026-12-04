@@ -1,10 +1,9 @@
-// Párování a správa tiskáren: Wi-Fi / LAN / Bluetooth / systémové.
+// Párování a správa tiskáren: Wi-Fi / LAN / systémové.
 import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../services/links.dart';
 import '../services/printers.dart';
 import '../services/storage.dart';
 
@@ -20,9 +19,8 @@ class _PrintersScreenState extends State<PrintersScreen> {
   String? _default = Store.I.defaultPrinterId;
 
   final List<FoundDevice> _net = [];
-  final List<FoundDevice> _bt = [];
   List<FoundDevice> _sys = [];
-  bool _scanNet = false, _scanBt = false;
+  bool _scanNet = false;
   StreamSubscription? _sub;
 
   @override
@@ -64,23 +62,6 @@ class _PrintersScreenState extends State<PrintersScreen> {
       },
       onError: (_) {
         if (mounted) setState(() => _scanNet = false);
-      },
-    );
-  }
-
-  void _scanBluetooth() {
-    _sub?.cancel();
-    setState(() {
-      _bt.clear();
-      _scanBt = true;
-    });
-    _sub = PrinterService.scanBluetooth().listen(
-      (d) => setState(() => _bt.add(d)),
-      onDone: () {
-        if (mounted) setState(() => _scanBt = false);
-      },
-      onError: (_) {
-        if (mounted) setState(() => _scanBt = false);
       },
     );
   }
@@ -132,20 +113,19 @@ class _PrintersScreenState extends State<PrintersScreen> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 3,
+      length: 2,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Tiskárny'),
           bottom: const TabBar(tabs: [
             Tab(icon: Icon(Icons.wifi), text: 'Wi-Fi / LAN'),
-            Tab(icon: Icon(Icons.bluetooth), text: 'Bluetooth'),
             Tab(icon: Icon(Icons.computer), text: 'Systémové'),
           ]),
         ),
         body: Column(children: [
           _savedSection(),
           const Divider(height: 1),
-          Expanded(child: TabBarView(children: [_netTab(), _btTab(), _sysTab()])),
+          Expanded(child: TabBarView(children: [_netTab(), _sysTab()])),
         ]),
       ),
     );
@@ -206,39 +186,11 @@ class _PrintersScreenState extends State<PrintersScreen> {
         ),
       ]);
 
-  Widget _btTab() {
-    if (!Platform.isAndroid) {
-      return ListView(padding: const EdgeInsets.all(12), children: [
-        const Text('Ve Windows se Bluetooth tiskárna spáruje v Nastavení → Bluetooth a zařízení. '
-            'Po spárování se objeví v záložce „Systémové“, odkud ji uložíš.'),
-        const SizedBox(height: 8),
-        FilledButton.icon(
-          onPressed: () => openExternal('ms-settings:bluetooth'),
-          icon: const Icon(Icons.bluetooth_searching),
-          label: const Text('Otevřít nastavení Bluetooth'),
-        ),
-        for (final d in _sys.where((d) => d.connection == 'Bluetooth')) _foundTile(d, Icons.bluetooth),
-      ]);
-    }
-    return ListView(padding: const EdgeInsets.all(12), children: [
-      const Text('Vyhledá Bluetooth zařízení v okolí. Tisk na Bluetooth tiskárnu jde přes tiskovou službu Androidu '
-          '(aplikace výrobce tiskárny / Mopria) – v dialogu tisku ji pak vybereš.'),
-      const SizedBox(height: 8),
-      FilledButton.icon(
-        onPressed: _scanBt ? null : _scanBluetooth,
-        icon: const Icon(Icons.bluetooth_searching),
-        label: Text(_scanBt ? 'Hledám…' : 'Vyhledat Bluetooth zařízení'),
-      ),
-      if (_scanBt) const Padding(padding: EdgeInsets.only(top: 8), child: LinearProgressIndicator()),
-      for (final d in _bt) _foundTile(d, Icons.bluetooth),
-    ]);
-  }
-
   Widget _sysTab() => ListView(padding: const EdgeInsets.all(12), children: [
         Text(Platform.isAndroid
             ? 'Na Androidu se systémové tiskárny vybírají přímo v dialogu tisku (tiskové služby).'
-            : 'Tiskárny nainstalované ve Windows (USB, síťové i Bluetooth).'),
-        for (final d in _sys) _foundTile(d, d.connection == 'Bluetooth' ? Icons.bluetooth : Icons.print_outlined),
+            : 'Tiskárny nainstalované ve Windows (USB i síťové).'),
+        for (final d in _sys) _foundTile(d, Icons.print_outlined),
       ]);
 
   Widget _foundTile(FoundDevice d, IconData icon) {
