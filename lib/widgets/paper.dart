@@ -83,7 +83,7 @@ class BoxedDigits extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = isDark(context);
     final ink = dark ? Pen.chalk : Pen.blue;
-    final fill = highlight ? (dark ? Pen.chalkYellow : Pen.marker) : (dark ? Colors.transparent : Colors.white);
+    final fill = highlight ? (dark ? Pen.chalkBlue : Pen.marker) : (dark ? Colors.transparent : Colors.white);
     final fg = highlight && dark ? Pen.board : ink;
     return Row(mainAxisSize: MainAxisSize.min, children: [
       for (final ch in text.split(''))

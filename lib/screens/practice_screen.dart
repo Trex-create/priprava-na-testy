@@ -641,7 +641,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: i == _current
-                    ? (dark ? Pen.chalkYellow : Pen.marker)
+                    ? (dark ? Pen.chalkBlue : Pen.marker)
                     : (_isAnswered(c.tasks[i]) && c.tasks[i].type != TaskType.manual
                         ? ink.withValues(alpha: 0.14)
                         : Colors.transparent),

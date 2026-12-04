@@ -24,7 +24,7 @@ class Pen {
   static const board = Color(0xFF22342B);
   static const boardCard = Color(0xFF2A3D33);
   static const chalk = Color(0xFFECEDE4);
-  static const chalkYellow = Color(0xFFF5D76E);
+  static const chalkBlue = Color(0xFF9CC8F2); // modrá křída (hlavní barva na tabuli)
   static const chalkPink = Color(0xFFF2A2B5);
   static const chalkGreen = Color(0xFFB8E0A8);
 }
@@ -49,7 +49,7 @@ ThemeData buildTheme(Brightness b) {
   final scheme = ColorScheme.fromSeed(
     seedColor: Pen.blue,
     brightness: b,
-    primary: dark ? Pen.chalkYellow : Pen.blue,
+    primary: dark ? Pen.chalkBlue : Pen.blue,
     onPrimary: dark ? Pen.board : Colors.white,
     error: dark ? Pen.chalkPink : Pen.red,
     surface: dark ? Pen.board : Pen.paper,
@@ -99,7 +99,7 @@ ThemeData buildTheme(Brightness b) {
     ),
     chipTheme: ChipThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-      selectedColor: dark ? Pen.chalkYellow : Pen.marker,
+      selectedColor: dark ? Pen.chalkBlue : Pen.marker,
       labelStyle: text.labelLarge,
     ),
     dividerColor: line,
