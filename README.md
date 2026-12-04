@@ -96,6 +96,10 @@ flutter test                                                        # automatick
 
 Spuštění při vývoji: `flutter run -d windows` nebo `flutter run` (připojený telefon).
 
+**Ikona aplikace** (list testu s fajfkou): `tools\icon.ps1 -OutDir assets\icon` nakreslí
+PNG, `dart run flutter_launcher_icons` z nich vytvoří ikony pro Android (včetně adaptivní)
+a `windows/runner/resources/app_icon.ico` (používá ho i instalátor).
+
 **V cloudu:** po pushnutí tagu `v*` (např. `git tag v1.1.0; git push --tags`) sestaví
 workflow `.github/workflows/build.yml` APK i instalátor a založí Release. Odkaz ze sdílení
 vede na `…/releases/latest` (`kDownloadPageUrl` v `lib/config.dart`).
