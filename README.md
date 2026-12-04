@@ -39,7 +39,7 @@ doplněk v Kotlinu (režim Nerušit a oznámení).
 ```powershell
 cd C:\Users\vojte\Documents\DMP\Aplikace
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1          # jednou: vygeneruje android/ a windows/
-powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1  # → dist\PripravaNaTesty-Windows.zip (+ .exe)
+powershell -ExecutionPolicy Bypass -File scripts\build_windows.ps1  # → dist\PripravaNaTesty-Setup.exe (instalátor, Inno Setup 6) + přenosný ZIP
 powershell -ExecutionPolicy Bypass -File scripts\build_android.ps1  # → dist\PripravaNaTesty.apk
 ```
 
@@ -47,7 +47,7 @@ Spuštění při vývoji: `flutter run -d windows` nebo `flutter run` (připojen
 
 **Bez lokálních nástrojů:** nahraj projekt do repozitáře na GitHubu a pushni tag
 (`git tag v1.0.0; git push --tags`). Workflow `.github/workflows/build.yml` sestaví
-APK i Windows ZIP a založí Release. Na stránku `…/releases/latest` vede ikona
+APK i Windows instalátor (PripravaNaTesty-Setup.exe) a založí Release. Na stránku `…/releases/latest` vede ikona
 sdílení; adresu nastav v `lib/config.dart` (`kDownloadPageUrl`).
 
 ## Jak aplikace funguje
@@ -56,7 +56,11 @@ sdílení; adresu nastav v `lib/config.dart` (`kDownloadPageUrl`).
   → termíny s tlačítky **Procvičit** a **Přidat do tiskové fronty**. U vypracovaných
   testů se zobrazuje nejlepší skóre a ikona resetu, která vynuluje jen lokálně uložené
   skóre. Pod bloky je vyhledávání testů podle kódu z 1. strany PDF (např. C9PAD25C0T01),
-  roku a termínu. Dole jsou odkazy na kanály (Marek Valášek, Tomáš Chabada, Todáš) a praktické
+  roku, termínu a typu úlohy (např. *nerovnice*, *směsi*). Pod ním je blok **Co ti nejde –
+  slabá témata**: typové úlohy s úspěšností pod 60 %, seřazené podle **dopadu na body**
+  (= průměrné body tématu v jednom testu × (1 − úspěšnost)), s odkazem na videa a na řešené
+  úlohy daného typu ve všech testech. *Všechna témata* ukáže přehled i bez vyplněných testů.
+  Dole jsou odkazy na kanály (Marek Valášek, Tomáš Chabada, Todáš) a praktické
   informace k testům.
 - **Horní lišta:** čas navíc (po 5 min), tiskárny (Wi-Fi/LAN/Bluetooth),
   tisk fronty (popup s přepínačem *s řešením* u každého testu a jedním celkovým),
@@ -69,11 +73,18 @@ sdílení; adresu nastav v `lib/config.dart` (`kDownloadPageUrl`).
 - **Kontrola proti podvádění:** když aplikaci opustíš na déle než 30 s, časomíra se
   zastaví, přijde oznámení a po návratu se ukáže „Jestlipak nám tu někdo nepodvádí“.
   Pokračovat jde až po správném určení autora díla.
-- **Vyhodnocení:** body u každé úlohy, chyby červeně s křížkem, protokol k tisku. Vpravo
+- **Vyhodnocení:** body u každé úlohy, chyby červeně s křížkem, u úlohy štítek typové úlohy
+  (klik → videa a další úlohy stejného typu). Body po úlohách z posledního pokusu se ukládají
+  pro výpočet slabých témat. Vpravo
   nahoře je odkaz na videořešení celého testu (Marek Valášek; u ČJ maturit 2021–2022
   Tomáš Ficza na stejném kanálu) a ikona PDF s oficiálním řešením.
 
 ## Data testů
+
+- `assets/topics.json`: typové úlohy (tagy) – id, předmět, název, dotaz pro hledání videí,
+  volitelně ručně vybraná videa. Úlohy v `assets/tests/<id>.json` mají pole `tags`, testy
+  v katalogu souhrnné `tags`. Generuje je `dart run tools/tag_tasks.dart <složka s texty PDF>`
+  (klíčová slova; ruční výjimky v mapě `overrides`, přehled ke kontrole v `tools/tags_review.txt`).
 
 - `assets/catalog.json`: seznam testů (rok, termín, odkazy na PDF zadání, klíče a archu,
   časový limit).

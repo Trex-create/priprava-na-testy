@@ -1,6 +1,7 @@
 // Lokální úložiště (SharedPreferences) – bez účtu, vše zůstává v zařízení.
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class BestScore {
@@ -69,6 +70,32 @@ class Store {
   }
 
   Future<void> resetScore(String testId) => _p.remove('best:$testId');
+
+  // --- body po úlohách z posledního pokusu (pro slabá témata) ---
+  /// Zvýší se po každém uložení – hlavní menu podle toho přepočítá témata.
+  final ValueNotifier<int> resultsVersion = ValueNotifier(0);
+
+  /// id úlohy -> (získané body, max. body) z posledního vyhodnocení testu.
+  Map<String, (int, int)> taskResults(String testId) {
+    final s = _p.getString('tasks:$testId');
+    if (s == null) return {};
+    final j = jsonDecode(s) as Map<String, dynamic>;
+    return {
+      for (final e in (j['r'] as Map<String, dynamic>).entries)
+        e.key: ((e.value as List)[0] as int, (e.value as List)[1] as int),
+    };
+  }
+
+  Future<void> saveTaskResults(String testId, Map<String, (int, int)> results) async {
+    await _p.setString(
+      'tasks:$testId',
+      jsonEncode({
+        'w': DateTime.now().toIso8601String(),
+        'r': {for (final e in results.entries) e.key: [e.value.$1, e.value.$2]},
+      }),
+    );
+    resultsVersion.value++;
+  }
 
   // --- tisková fronta ---
   List<QueueItem> get queue => (_p.getStringList('queue') ?? [])

@@ -19,9 +19,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      # Inno Setup 6 je na runneru windows-latest předinstalovaný
       - run: powershell -ExecutionPolicy Bypass -File scripts/build_windows.ps1
+        env:
+          APP_VERSION: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '1.0.0' }}
       - uses: actions/upload-artifact@v4
-        with: { name: windows, path: dist/PripravaNaTesty-Windows.zip }
+        with: { name: windows, path: dist/PripravaNaTesty-Setup.exe }
 
   android:
     runs-on: ubuntu-latest
@@ -46,5 +49,5 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/PripravaNaTesty-Windows.zip
+            dist/PripravaNaTesty-Setup.exe
             dist/PripravaNaTesty.apk

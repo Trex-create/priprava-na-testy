@@ -32,5 +32,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/catalog.json
+    - assets/topics.json
     - assets/tests/
     - assets/audio/

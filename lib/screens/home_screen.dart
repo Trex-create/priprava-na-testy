@@ -9,8 +9,10 @@ import '../widgets/paper.dart';
 import 'practice_screen.dart';
 import 'print_dialog.dart';
 import 'printers_screen.dart';
+import '../services/topics.dart';
 import 'subject_screen.dart';
 import 'time_settings_dialog.dart';
+import 'topic_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -68,6 +70,8 @@ class HomeScreen extends StatelessWidget {
             else ...[blocks[0], const SizedBox(height: 16), blocks[1]],
             const SizedBox(height: 16),
             const _TestSearch(),
+            const SizedBox(height: 16),
+            const _WeakTopicsCard(),
             const SizedBox(height: 16),
             const _ChannelsCard(),
             const SizedBox(height: 16),
@@ -194,7 +198,11 @@ class _TestSearchState extends State<_TestSearch> {
   @override
   Widget build(BuildContext context) {
     final q = _q.trim();
-    final hits = q.isEmpty || _catalog == null ? <TestEntry>[] : _catalog!.tests.where((t) => t.matches(q)).toList();
+    final cat = _catalog;
+    final hits = q.isEmpty || cat == null
+        ? <TestEntry>[]
+        : cat.tests.where((t) => t.matches(q, tagNames: cat.topicNames)).toList();
+    final topicHits = q.isEmpty || cat == null ? <Topic>[] : cat.topics.where((t) => t.matches(q)).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       TextField(
         controller: _ctl,
@@ -202,7 +210,7 @@ class _TestSearchState extends State<_TestSearch> {
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           prefixIcon: const Icon(Icons.search),
-          hintText: 'Hledat test: kód (C9PAD25C0T01), rok, termín…',
+          hintText: 'Hledat test: kód (C9PAD25C0T01), rok, termín, typ úlohy (nerovnice)…',
           border: const OutlineInputBorder(),
           suffixIcon: q.isEmpty
               ? null
@@ -216,6 +224,27 @@ class _TestSearchState extends State<_TestSearch> {
                 ),
         ),
       ),
+      // typové úlohy odpovídající hledání – videa a řešené úlohy (pro každou zkoušku zvlášť)
+      if (topicHits.isNotEmpty)
+        Card(
+          margin: const EdgeInsets.only(top: 8),
+          child: Column(children: [
+            for (final t in topicHits.take(6))
+              for (final e in Exam.values)
+                if (cat!.tests.any((x) => x.exam == e && x.tags.contains(t.id)))
+                ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.smart_display, color: Color(0xFFE62117)),
+                  title: Text('Typová úloha: ${t.name}'),
+                  subtitle: Text('${examLabel(e)} · ${subjectLabel(t.subject)} – videa a řešené úlohy'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => TopicScreen(topic: t, exam: e, subject: t.subject)),
+                  ),
+                ),
+          ]),
+        ),
       if (q.isNotEmpty)
         Card(
           margin: const EdgeInsets.only(top: 8),
@@ -252,6 +281,90 @@ class _TestSearchState extends State<_TestSearch> {
                 ]),
         ),
     ]);
+  }
+}
+
+/// Přehled témat, která uživateli nejdou, seřazený podle dopadu na body.
+class _WeakTopicsCard extends StatefulWidget {
+  const _WeakTopicsCard();
+
+  @override
+  State<_WeakTopicsCard> createState() => _WeakTopicsCardState();
+}
+
+class _WeakTopicsCardState extends State<_WeakTopicsCard> {
+  List<TopicStat>? _weak;
+  bool _anyData = false;
+  bool _all = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Store.I.resultsVersion.addListener(_load);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    Store.I.resultsVersion.removeListener(_load);
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final all = await TopicStats.compute();
+    if (!mounted) return;
+    setState(() {
+      _anyData = all.any((s) => s.hasData);
+      _weak = all.where((s) => s.isWeak).toList()..sort((a, b) => b.impact.compareTo(a.impact));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    final weak = _weak;
+    final shown = weak == null ? <TopicStat>[] : (_all ? weak : weak.take(6).toList());
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(children: [
+              Expanded(child: Text('Co ti nejde – slabá témata', style: tt.titleMedium)),
+              TextButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AllTopicsScreen())),
+                child: const Text('Všechna témata'),
+              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Text('Červené číslo = dopad na body: kolik bodů průměrně získáš v jednom testu navíc, '
+                'když se daný typ úlohy naučíš.', style: tt.bodySmall),
+          ),
+          if (weak == null)
+            const Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator())
+          else if (weak.isEmpty)
+            ListTile(
+              leading: Icon(_anyData ? Icons.emoji_events_outlined : Icons.info_outline),
+              title: Text(_anyData
+                  ? 'Žádné slabé téma – ve všech vyzkoušených typech úloh máš aspoň 60 %.'
+                  : 'Zatím žádná data. Po vyhodnocení testu se tu objeví typy úloh, ve kterých ztrácíš nejvíc bodů.'),
+            )
+          else ...[
+            for (final s in shown) TopicTile(stat: s, showExam: true),
+            if (weak.length > 6)
+              Center(
+                child: TextButton(
+                  onPressed: () => setState(() => _all = !_all),
+                  child: Text(_all ? 'Méně' : 'Zobrazit dalších ${weak.length - 6}'),
+                ),
+              ),
+          ],
+        ]),
+      ),
+    );
   }
 }
 

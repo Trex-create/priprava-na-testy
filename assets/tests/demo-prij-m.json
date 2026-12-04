@@ -4,32 +4,32 @@
   "video": null,
   "tasks": [
     {
-      "id": "1", "type": "text", "points": 1,
+      "id": "1", "tags": ["zlomky"], "type": "text", "points": 1,
       "text": "Vypočtěte a výsledek zapište zlomkem v základním tvaru: 3/4 + 5/6",
       "answer": "19/12", "accept": ["19/12", "1 7/12"],
       "solution": "Společný jmenovatel 12: 9/12 + 10/12 = 19/12."
     },
     {
-      "id": "2", "type": "number", "points": 1,
+      "id": "2", "tags": ["procenta"], "type": "number", "points": 1,
       "text": "Kolik je 15 % z 240?",
       "answer": "36",
       "solution": "0,15 · 240 = 36."
     },
     {
-      "id": "3", "type": "number", "points": 1,
+      "id": "3", "tags": ["rovnice"], "type": "number", "points": 1,
       "text": "Řešte rovnici 2(x − 3) = x + 4. Zapište hodnotu x.",
       "answer": "10", "accept": ["x=10"],
       "solution": "2x − 6 = x + 4 ⇒ x = 10."
     },
     {
-      "id": "4", "type": "choice", "points": 2,
+      "id": "4", "tags": ["obvod-obsah"], "type": "choice", "points": 2,
       "text": "Obvod čtverce je 36 cm. Jaký je jeho obsah?",
       "options": ["A) 72 cm²", "B) 81 cm²", "C) 36 cm²", "D) 144 cm²", "E) 324 cm²"],
       "answer": "B",
       "solution": "Strana a = 36 : 4 = 9 cm, obsah a² = 81 cm²."
     },
     {
-      "id": "5", "type": "yesno",
+      "id": "5", "tags": ["cisla"], "type": "yesno",
       "text": "Rozhodněte o každém tvrzení, zda je pravdivé (ANO), či nikoli (NE).",
       "items": [
         { "id": "5.1", "text": "Číslo 91 je prvočíslo.", "answer": "NE" },
@@ -40,7 +40,7 @@
       "solution": "91 = 7 · 13; čtverec má všechny vlastnosti obdélníku; (−2)·(−2)·(−2) = −8."
     },
     {
-      "id": "6", "type": "match",
+      "id": "6", "tags": ["vyrazy"], "type": "match",
       "text": "Pro a = 3 přiřaďte ke každému výrazu jeho hodnotu.",
       "options": ["A) 3", "B) 8", "C) 11", "D) 12"],
       "items": [
@@ -52,7 +52,7 @@
       "solution": "9 − 1 = 8; 6 + 5 = 11; 27 : 9 = 3."
     },
     {
-      "id": "7", "type": "manual", "points": 2,
+      "id": "7", "tags": ["konstrukce"], "type": "manual", "points": 2,
       "text": "Sestrojte trojúhelník ABC, je-li |AB| = 6 cm, |BC| = 5 cm, |AC| = 4 cm. (Rýsujte na papír.)",
       "solution": "Úsečka AB = 6 cm; kružnice k(A; 4 cm) a l(B; 5 cm); C je průsečík kružnic. 2 b = správná konstrukce, 1 b = drobná nepřesnost."
     }

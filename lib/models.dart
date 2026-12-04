@@ -25,10 +25,12 @@ class TestEntry {
   final String? tasksFile;
   final String? code; // kód testu z 1. strany PDF, např. C9PAD25C0T01
   final List<VideoLink> videos; // videořešení celého testu
+  final List<String> tags; // typové úlohy obsažené v testu (id z topics.json)
 
   TestEntry({
     this.code,
     this.videos = const [],
+    this.tags = const [],
     required this.id,
     required this.exam,
     required this.subject,
@@ -67,14 +69,43 @@ class TestEntry {
       videos: ((j['videos'] as List?) ?? [])
           .map((e) => VideoLink(e['url'] as String, e['channel'] as String? ?? ''))
           .toList(),
+      tags: ((j['tags'] as List?) ?? []).map((e) => '$e').toList(),
     );
   }
 
-  /// Hledání podle kódu testu, roku a názvu termínu (bez ohledu na diakritiku).
-  bool matches(String query) {
+  /// Hledání podle kódu testu, roku, názvu termínu a typových úloh
+  /// (bez ohledu na diakritiku). [tagNames] = id tématu -> název.
+  bool matches(String query, {Map<String, String> tagNames = const {}}) {
     final words = foldText(query).split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
-    final hay = foldText('${code ?? ''} $year $term ${examLabel(exam)} ${subjectLabel(subject)} $id');
+    final topics = tags.map((t) => '$t ${tagNames[t] ?? ''}').join(' ');
+    final hay = foldText('${code ?? ''} $year $term ${examLabel(exam)} ${subjectLabel(subject)} $id $topics');
     return words.every(hay.contains);
+  }
+}
+
+/// Typová úloha (téma) – tag, podle kterého se úlohy seskupují.
+class Topic {
+  final String id;
+  final Subject subject;
+  final String name;
+  final String query; // hledání videí na kanálech
+  final List<VideoLink> videos; // ručně vybraná videa (volitelné)
+  const Topic({required this.id, required this.subject, required this.name, required this.query, this.videos = const []});
+
+  factory Topic.fromJson(Map<String, dynamic> j) => Topic(
+        id: j['id'] as String,
+        subject: j['subject'] == 'cestina' ? Subject.cestina : Subject.matematika,
+        name: j['name'] as String,
+        query: j['query'] as String? ?? j['name'] as String,
+        videos: ((j['videos'] as List?) ?? [])
+            .map((e) => VideoLink(e['url'] as String, e['channel'] as String? ?? ''))
+            .toList(),
+      );
+
+  bool matches(String search) {
+    final words = foldText(search).split(RegExp(r'\s+')).where((w) => w.isNotEmpty);
+    final hay = foldText('$name $query $id');
+    return words.isNotEmpty && words.every(hay.contains);
   }
 }
 
@@ -129,8 +160,12 @@ class TaskDef {
   final List<SubItem> items;
   final List<List<int>> scoring; // [[počet správně, body], ...]
   final String solution;
+  final List<String> tags; // typové úlohy (id z topics.json)
+  final int? page; // strana PDF zadání, na které úloha začíná (od 1)
 
   TaskDef({
+    this.tags = const [],
+    this.page,
     required this.id,
     required this.type,
     required this.text,
@@ -169,6 +204,8 @@ class TaskDef {
       items: items,
       scoring: scoring,
       solution: j['solution'] as String? ?? '',
+      tags: ((j['tags'] as List?) ?? []).map((e) => '$e').toList(),
+      page: (j['page'] as num?)?.toInt(),
     );
   }
 
@@ -190,9 +227,11 @@ class TestContent {
 
 class Catalog {
   final List<TestEntry> tests;
-  Catalog(this.tests);
+  final List<Topic> topics;
+  Catalog(this.tests, [this.topics = const []]);
 
   static Catalog? _cache;
+  static final Map<String, TestContent?> _contents = {};
 
   static Future<Catalog> load() async {
     if (_cache != null) return _cache!;
@@ -202,7 +241,28 @@ class Catalog {
     final tests = (j['tests'] as List)
         .map((e) => TestEntry.fromJson(e as Map<String, dynamic>, defaults))
         .toList();
-    return _cache = Catalog(tests);
+    var topics = <Topic>[];
+    try {
+      final tj = jsonDecode(await rootBundle.loadString('assets/topics.json')) as Map<String, dynamic>;
+      topics = (tj['topics'] as List).map((e) => Topic.fromJson(e as Map<String, dynamic>)).toList();
+    } catch (_) {}
+    return _cache = Catalog(tests, topics);
+  }
+
+  Topic? topic(String id) {
+    for (final t in topics) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
+
+  /// id tématu -> název (pro vyhledávání testů podle typových úloh).
+  Map<String, String> get topicNames => {for (final t in topics) t.id: t.name};
+
+  /// Obsah testu s mezipamětí (pro statistiky témat přes všechny testy).
+  static Future<TestContent?> contentCached(TestEntry t) async {
+    if (_contents.containsKey(t.id)) return _contents[t.id];
+    return _contents[t.id] = await loadContent(t);
   }
 
   List<TestEntry> forSubject(Exam e, Subject s) =>

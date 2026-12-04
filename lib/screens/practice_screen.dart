@@ -1,5 +1,8 @@
 // Režim „Procvičit“: interaktivní test, časomíra (+ čas navíc), závěrečný
 // odpočet, hudba, potlačení oznámení a kontrola opuštění aplikace.
+// S parametrem [topic] je to procvičování jednoho typu úlohy: jen úlohy
+// s tímto tagem, bez časomíry, ruchu třídy a kontroly opuštění; zadání
+// v PDF se samo posune na stranu s aktuální úlohou.
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -21,8 +24,14 @@ import '../widgets/paper.dart';
 import 'result_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
-  const PracticeScreen({super.key, required this.test});
+  const PracticeScreen({super.key, required this.test, this.topic, this.queue = const []});
   final TestEntry test;
+
+  /// Procvičování jen úloh tohoto typu (null = celý test).
+  final Topic? topic;
+
+  /// Další testy se stejným typem úlohy (nabídnou se po vyhodnocení).
+  final List<TestEntry> queue;
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -49,6 +58,8 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
   bool _dndOn = false;
 
   TestEntry get test => widget.test;
+  bool get _drill => widget.topic != null;
+  final Map<int, GlobalKey> _pageKeys = {};
 
   @override
   void initState() {
@@ -60,6 +71,9 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
 
   Future<void> _load() async {
     _content = await Catalog.loadContent(test);
+    if (_drill && _content != null) {
+      _content = TestContent(tasks: _content!.tasks.where((t) => t.tags.contains(widget.topic!.id)).toList());
+    }
     if (!mounted) return;
     setState(() => _contentLoaded = true);
     WidgetsBinding.instance.addPostFrameCallback((_) => _showStartDialog());
@@ -77,6 +91,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       await for (final png in PdfService.pages(pdf)) {
         if (!mounted) return;
         setState(() => _pages.add(png));
+        if (_drill && _pages.length == _currentPage) _scrollToTask();
       }
     } catch (e) {
       if (mounted) setState(() => _pdfError = 'Zadání se nepodařilo načíst: $e');
@@ -86,6 +101,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
   // ---------------------------------------------------------------- start
 
   Future<void> _showStartDialog() async {
+    if (_drill) return _showDrillDialog();
     final total = test.durationMin + Store.I.extraMinutes;
     final go = await showDialog<bool>(
       context: context,
@@ -119,6 +135,52 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
     }
     await _prepareSystem();
     _begin();
+  }
+
+  Future<void> _showDrillDialog() async {
+    final c = _content;
+    final go = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (d) => AlertDialog(
+        title: Text('Typová úloha: ${widget.topic!.name}'),
+        content: Text(c == null || c.tasks.isEmpty
+            ? 'V tomto testu není úloha tohoto typu s klíčem.'
+            : '${test.yearLabel} · ${test.term}\n'
+                'Úlohy ${c.tasks.map((t) => t.id).join(', ')} (${c.maxPoints} b.). Bez časomíry – zadání se posune '
+                'na stranu s úlohou. Celkové skóre testu se nemění, body se započítají do slabých témat.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('Zpět')),
+          if (c != null && c.tasks.isNotEmpty)
+            FilledButton(onPressed: () => Navigator.pop(d, true), child: const Text('Začít')),
+        ],
+      ),
+    );
+    if (go != true) {
+      if (mounted) Navigator.pop(context);
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _started = true);
+    _keepScreenOn(true);
+    _scrollToTask();
+  }
+
+  /// Strana PDF aktuální úlohy (od 1), nebo 0 když není známá.
+  int get _currentPage => _content == null || _content!.tasks.isEmpty ? 0 : (_content!.tasks[_current].page ?? 0);
+
+  void _goTo(int i) {
+    setState(() => _current = i);
+    if (_drill) _scrollToTask();
+  }
+
+  void _scrollToTask() {
+    final p = _currentPage;
+    if (p <= 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _pageKeys[p - 1]?.currentContext;
+      if (ctx != null) Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 300));
+    });
   }
 
   Future<void> _prepareSystem() async {
@@ -197,6 +259,10 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!_started || _finished) return;
+    if (_drill) {
+      if (state == AppLifecycleState.resumed) _keepScreenOn(true);
+      return; // procvičování typu úlohy: bez kontroly opuštění
+    }
     if (state == AppLifecycleState.resumed) {
       _keepScreenOn(true); // obnovení zámku displeje po návratu
       _awayTimer?.cancel();
@@ -263,7 +329,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('Vyhodnotit test?'),
+          title: Text(_drill ? 'Vyhodnotit úlohy?' : 'Vyhodnotit test?'),
           content: Text(_unanswered > 0 ? 'Nevyplněných úloh: $_unanswered. Chceš přesto vyhodnotit?' : 'Test se ukončí a vyhodnotí.'),
           actions: [
             TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Pokračovat v testu')),
@@ -279,7 +345,16 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
     if (_content != null) {
       await Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => ResultScreen(test: test, content: _content!, answers: _answers, timeUp: auto)),
+        MaterialPageRoute(
+          builder: (_) => ResultScreen(
+            test: test,
+            content: _content!,
+            answers: _answers,
+            timeUp: auto,
+            topic: widget.topic,
+            queue: widget.queue,
+          ),
+        ),
       );
     } else {
       await _selfEvaluate(auto);
@@ -433,9 +508,10 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text('${test.yearLabel} · ${test.term}', overflow: TextOverflow.ellipsis),
+          title: Text(_drill ? '${widget.topic!.name} · ${test.yearLabel} · ${test.term}' : '${test.yearLabel} · ${test.term}',
+              overflow: TextOverflow.ellipsis),
           actions: [
-            if (_started)
+            if (_started && !_drill)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 // časomíra v políčkách archu; když dochází čas, podbarví ji zvýrazňovač
@@ -444,7 +520,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
                   BoxedDigits(_fmt(_remaining), size: 15, highlight: low),
                 ]),
               ),
-            if (_started && !_finished)
+            if (_started && !_finished && !_drill)
               IconButton(
                 tooltip: MusicService.muted ? 'Zapnout ruch třídy' : 'Ztlumit ruch třídy',
                 icon: Icon(MusicService.muted ? Icons.volume_off_outlined : Icons.volume_up_outlined),
@@ -453,7 +529,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
                   if (mounted) setState(() {});
                 },
               ),
-            if (_started && !_finished)
+            if (_started && !_finished && !_drill)
               PopupMenuButton<int>(
                 tooltip: 'Upravit čas',
                 icon: const Icon(Icons.more_time),
@@ -527,19 +603,23 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
     // přebíral jako zoom. Přiblížení dvěma prsty zůstává jen na telefonu.
     final touch = !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
-    return ListView.builder(
+    // Column místo ListView.builder: všechny strany mají klíč a dá se na ně posunout.
+    return SingleChildScrollView(
       padding: const EdgeInsets.all(8),
-      itemCount: _pages.length,
-      itemBuilder: (_, i) {
+      child: Column(children: [
+      for (var i = 0; i < _pages.length; i++)
+      Builder(builder: (_) {
         final page = DecoratedBox(
           decoration: const BoxDecoration(color: Colors.white, boxShadow: [BoxShadow(blurRadius: 2, color: Colors.black26)]),
           child: Image.memory(_pages[i], fit: BoxFit.contain),
         );
         return Padding(
+          key: _pageKeys.putIfAbsent(i, GlobalKey.new),
           padding: const EdgeInsets.only(bottom: 8),
           child: touch ? InteractiveViewer(maxScale: 4, child: page) : page,
         );
-      },
+      }),
+      ]),
     );
   }
 
@@ -554,7 +634,7 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
           selected: i == _current,
           label: 'Úloha ${c.tasks[i].id}',
           child: InkWell(
-            onTap: () => setState(() => _current = i),
+            onTap: () => _goTo(i),
             child: Container(
               width: 44,
               height: 30,
@@ -629,13 +709,13 @@ class _PracticeScreenState extends State<PracticeScreen> with WidgetsBindingObse
       const SizedBox(height: 8),
       Row(children: [
         OutlinedButton.icon(
-          onPressed: _current > 0 ? () => setState(() => _current--) : null,
+          onPressed: _current > 0 ? () => _goTo(_current - 1) : null,
           icon: const Icon(Icons.chevron_left),
           label: const Text('Předchozí'),
         ),
         const Spacer(),
         FilledButton.tonalIcon(
-          onPressed: _current < c.tasks.length - 1 ? () => setState(() => _current++) : null,
+          onPressed: _current < c.tasks.length - 1 ? () => _goTo(_current + 1) : null,
           icon: const Icon(Icons.chevron_right),
           label: const Text('Další'),
         ),
